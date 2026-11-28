@@ -1,0 +1,67 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+    BackgroundColor #F8F6F2
+    BorderColor #C6A869
+    ArrowColor #C6A869
+}
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor #2C2C2C
+}
+
+' Definición de los Actores (Sección 7.1 del documento)
+actor "Administrador\n(ACT-01)" as Admin
+actor "Personal Operativo\n(ACT-02)" as Operativo
+actor "Fuente Externa iCal\n(ACT-03)\n[Airbnb/Plataformas]" as iCal <<System>>
+actor "Empresa Externa de Limpieza\n(ACT-04)" as Limpieza
+
+' Límite del sistema
+rectangle "Sistema de Gestión BDNAPARTMENTS" {
+    
+    usecase "Autenticarse en el sistema" as UC_Login
+    usecase "Gestionar Propiedades\n(Propias y Terceros)" as UC_Propiedades
+    usecase "Configurar Fuentes iCal" as UC_ConfigICal
+    usecase "Sincronizar Calendarios" as UC_Sincronizar
+    usecase "Gestionar Tareas de Limpieza" as UC_Tareas
+    usecase "Generar Calendario PDF" as UC_PDF
+    usecase "Registrar Historial y Versiones" as UC_Historial
+    
+}
+
+' Relaciones del Administrador
+Admin --> UC_Login
+Admin --> UC_Propiedades
+Admin --> UC_ConfigICal
+Admin --> UC_Historial
+
+' Relaciones del Personal Operativo
+Operativo --> UC_Login
+Operativo --> UC_Sincronizar
+Operativo --> UC_Tareas
+Operativo --> UC_PDF
+
+' El sistema consume de la fuente externa (iCal)
+iCal --> UC_Sincronizar : Provee eventos
+
+' El sistema genera un PDF que consume la empresa de limpieza
+UC_PDF --> Limpieza : Entrega documento PDF (Externo)
+
+note right of Limpieza
+  No requiere acceso directo
+  al sistema en la versión 1.
+end note
+
+note bottom of iCal
+  No es una API de reservas, 
+  solo feed de lectura (iCal).
+end note
+
+' Los huéspedes no son actores directos
+note bottom of UC_Login
+  Los huéspedes NO son actores 
+  directos (Documento, Sección 7.1).
+end note
+
+@enduml

@@ -1,0 +1,82 @@
+/* 1. Variables para mantener colores consistentes (Optimización DRY: Don't Repeat Yourself) */
+:root {
+    --color-fondo: #f4f7f6;
+    --color-primario: #2C2C2C;
+    --color-tarjeta: #ffffff;
+    --color-texto: #7A7A7A;
+    --color-hover: #B39557;
+}
+
+/* 2. Reset básico para evitar márgenes raros */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 3. Centrado perfecto del contenido en la pantalla */
+body {
+    background-color: #FEFAF3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ocupa el 100% de la altura de la ventana */
+    padding: 20px;
+}
+
+/* 4. Contenedor principal */
+.contenedor-principal {
+    max-width: 1000px;
+    width: 100%;
+    text-align: center;
+}
+
+.encabezado h1 {
+    color: var(--color-primario);
+    margin-bottom: 10px;
+}
+
+.encabezado p {
+    color: var(--color-texto);
+    margin-bottom: 40px;
+}
+
+/* 5. LA CLAVE: CSS Grid para las tarjetas */
+.grid-roles {
+    display: grid;
+    /* repeat(auto-fit): Crea tantas columnas como quepan.
+       minmax(250px, 1fr): Mínimo 250px de ancho, máximo el espacio disponible. */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* 6. Estilo de cada Tarjeta */
+.tarjeta-rol {
+    background-color: var(--color-tarjeta);
+    padding: 40px 20px;
+    border-radius: 12px;
+    text-decoration: none; /* Quita el subrayado azul de los enlaces */
+    color: var(--color-texto);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Sombra suave */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animación fluida */
+    border: 2px solid transparent;
+}
+
+.tarjeta-rol h2 {
+    color: var(--color-primario);
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.tarjeta-rol p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* 7. Efecto al pasar el mouse (Hover) */
+.tarjeta-rol:hover {
+    transform: translateY(-5px); /* La tarjeta sube 5px */
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1); /* La sombra se hace más grande */
+    border-color: var(--color-hover); /* Borde azul al seleccionar */
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seleccionar Rol | BDNAPARTMENTS</title>
+    <!-- Vinculamos el CSS externo  -->
+    <link rel="stylesheet" href="assets/css/roles.css">
+</head>
+<body>
+
+    <!-- Etiqueta semántica para el contenido principal -->
+    <main class="contenedor-principal">
+        
+        <header class="encabezado">
+            <h1>Bienvenido a BDNAPARTMENTS</h1>
+            <p>Por favor, selecciona tu rol para iniciar sesión</p>
+        </header>
+
+        <section class="grid-roles" aria-label="Selección de roles">
+            
+            <!-- Opción 1: Gerente -->
+            <!-- Usamos <a> para navegar directo al login de ese rol -->
+            <a href="login.html" class="tarjeta-rol">
+                <h2>Gerente</h2>
+                <p>Administración General</p>
+            </a>
+
+            <!-- Opción 2: Jefe de Limpieza -->
+            <a href="login-jefe.html" class="tarjeta-rol">
+                <h2>Jefe de Limpieza</h2>
+                <p>Empresa Proveedora</p>
+            </a>
+
+            <!-- Opción 3: Personal de Limpieza -->
+            <a href="login-personal.html" class="tarjeta-rol">
+                <h2>Personal de Limpieza</h2>
+                <p>Equipo Operativo</p>
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
