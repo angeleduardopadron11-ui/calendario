@@ -326,18 +326,16 @@ function obtenerInicioSemana(fecha){
 }
 
 /* =================================
-   DATOS PARA GENERAR EL REPORTE PDF
+DATOS PARA GENERAR EL REPORTE PDF
 ================================= */
 
 export function obtenerDatosReporte() {
-
     return {
-        eventos,
+        eventos: obtenerEventosCalendario(),
         tipoVista,
         fechaSeleccionada: new Date(fechaSeleccionada),
         obtenerInicioSemana
     };
-
 }
 
 function generarVistaSemanal(){

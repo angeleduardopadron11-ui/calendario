@@ -1,7 +1,4 @@
-
-/* =================================
-   GENERACIÓN DE REPORTES PDF
-================================= */
+import { obtenerLimpiezas } from "./limpiezasStorage.js";
 
 export function iniciarPDF(obtenerDatosReporte) {
 
@@ -16,10 +13,9 @@ export function iniciarPDF(obtenerDatosReporte) {
 
         // Obtener los datos actuales del calendario
         const {
-            eventos,
-            tipoVista,
-            fechaSeleccionada,
-            obtenerInicioSemana
+        tipoVista,
+        fechaSeleccionada,
+        obtenerInicioSemana
         } = obtenerDatosReporte();
 
 
@@ -62,32 +58,28 @@ export function iniciarPDF(obtenerDatosReporte) {
         }
 
 
-        //* Obtener eventos del período */
+        //* Obtener únicamente las limpiezas del período */
 
-        const eventosReporte = eventos.filter(evento => {
+        const limpiezasReporte = obtenerLimpiezas().filter(limpieza => {
 
-            const [año, mes, dia] = evento.fecha.split("-").map(Number);
+        const [año, mes, dia] = limpieza.fecha.split("-").map(Number);
 
-            const fechaEvento = new Date(año, mes - 1, dia);
+        const fechaLimpieza = new Date(año, mes - 1, dia);
 
-            return fechaEvento >= fechaInicio &&
-                fechaEvento <= fechaFin &&
-                evento.estado !== "Cancelada";
+        return fechaLimpieza >= fechaInicio &&
+            fechaLimpieza <= fechaFin;
 
         });
 
+        //* Ordenar las limpiezas */
 
-        //* Ordenar los eventos */
-
-        eventosReporte.sort((a, b) => {
+        limpiezasReporte.sort((a, b) => {
 
             if (a.fecha !== b.fecha) {
+            return a.fecha.localeCompare(b.fecha);
+        }
 
-                return a.fecha.localeCompare(b.fecha);
-
-            }
-
-            return a.hora.localeCompare(b.hora);
+            return a.horaInicio.localeCompare(b.horaInicio);
 
         });
 
@@ -116,8 +108,7 @@ export function iniciarPDF(obtenerDatosReporte) {
 
         const subtitulo = document.createElement("h2");
 
-        subtitulo.textContent =
-            "Reporte de reservas y servicios de limpieza";
+        subtitulo.textContent = "Reporte de servicios de limpieza";
 
         const ubicacion = document.createElement("p");
 
@@ -152,24 +143,18 @@ export function iniciarPDF(obtenerDatosReporte) {
 
         tabla.style.width = "100%";
         tabla.style.borderCollapse = "collapse";
-        tabla.style.fontSize = "10px";
+        tabla.style.fontSize = "20px";
 
 
         //* Crear encabezados de tabla */
 
         const encabezados = [
-            "Día",
-            "Fecha",
-            "Tipo",
-            "Código",
-            "Inmueble",
-            "Apartamento",
-            "Ubicación",
-            "Horario",
-            "Entrada",
-            "Salida",
-            "Personal",
-            "Estado"
+        "Día",
+        "Fecha",
+        "Código",
+        "Inmueble",
+        "Horario",
+        "Observaciones"
         ];
 
         const filaEncabezado = document.createElement("tr");
@@ -192,68 +177,57 @@ export function iniciarPDF(obtenerDatosReporte) {
         tabla.appendChild(filaEncabezado);
 
 
-        //* Crear filas con eventos */
+        //* Crear filas con limpiezas */
 
-        eventosReporte.forEach(evento => {
+limpiezasReporte.forEach(limpieza => {
 
-            const fila = document.createElement("tr");
+    const fila = document.createElement("tr");
 
-            const [año, mes, dia] = evento.fecha.split("-").map(Number);
+    const [año, mes, dia] = limpieza.fecha.split("-").map(Number);
 
-            const fechaEvento = new Date(año, mes - 1, dia);
+    const fechaLimpieza = new Date(año, mes - 1, dia);
 
-            const diaSemana = new Intl.DateTimeFormat("es-ES", {
-                weekday: "long"
-            }).format(fechaEvento);
+    const diaSemana = new Intl.DateTimeFormat("es-ES", {
+        weekday: "long"
+    }).format(fechaLimpieza);
 
-            const fechaTexto = formatoFecha(fechaEvento);
+    const fechaTexto = formatoFecha(fechaLimpieza);
 
-            const datos = [
+    const datos = [
+        diaSemana,
+        fechaTexto,
+        limpieza.codigo,
+        limpieza.inmueble,
+        `${limpieza.horaInicio} - ${limpieza.horaFin}`,
+        limpieza.observaciones || "Sin observaciones"
+    ];
 
-                diaSemana,
-                fechaTexto,
-                evento.tipo === "reserva" ? "Reserva" : "Limpieza",
-                evento.codigo,
-                evento.inmueble.nombre,
-                evento.inmueble.numero,
-                evento.inmueble.ubicacion,
-                evento.hora,
-                evento.tipo === "reserva" ? evento.entrada : "-",
-                evento.tipo === "reserva" ? evento.salida : "-",
-                evento.tipo === "limpieza" ? evento.empleado : "-",
-                evento.estado
+    datos.forEach(valor => {
 
-            ];
+        const td = document.createElement("td");
 
-            datos.forEach(valor => {
+        td.textContent = valor ?? "-";
 
-                const td = document.createElement("td");
+        td.style.padding = "6px";
+        td.style.border = "1px solid #D5C5B5";
+        td.style.textAlign = "center";
 
-                td.textContent = valor ?? "-";
+        fila.appendChild(td);
 
-                td.style.padding = "6px";
-                td.style.border = "1px solid #D5C5B5";
-                td.style.textAlign = "center";
+    });
 
-                fila.appendChild(td);
+    tabla.appendChild(fila);
 
-            });
-
-            tabla.appendChild(fila);
-
-        });
-
-        contenidoPDF.appendChild(tabla);
+});
 
 
-        //* Mensaje si no existen eventos */
-
-        if (eventosReporte.length === 0) {
+        //* Mensaje si no existen limpiezas */
+            if (limpiezasReporte.length === 0) {
 
             const mensaje = document.createElement("p");
 
             mensaje.textContent =
-                "No existen eventos registrados para este período.";
+                "No existen limpiezas registradas para este período.";
 
             mensaje.style.textAlign = "center";
 
@@ -268,7 +242,7 @@ export function iniciarPDF(obtenerDatosReporte) {
 
             margin: 8,
 
-            filename: `BDN_Calendar_${tipoVista}_${fechaInicio.toISOString().slice(0,10)}.pdf`,
+            filename: `BDN_Limpiezas_${tipoVista}_${fechaInicio.toISOString().slice(0,10)}.pdf`,
 
             image: {
                 type: "jpeg",

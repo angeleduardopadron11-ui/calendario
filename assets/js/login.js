@@ -1,37 +1,47 @@
+
 const $submit = document.getElementById("submit"),
     $password = document.getElementById("password"),
     $username = document.getElementById("username"),
     $visible = document.getElementById("visible");
 
-// 1. Mostrar/Ocultar contraseña
-document.addEventListener("change", (e) => {
-    if (e.target === $visible) {
-        if ($visible.checked === false) $password.type = "password";
-        else $password.type = "text";
-    }
+// Mostrar u ocultar contraseña
+$visible.addEventListener("change", () => {
+    $password.type = $visible.checked ? "text" : "password";
 });
 
-// 2. Redirección según el rol
-document.addEventListener("click", (e) => {
-    if (e.target === $submit) {
-        if ($password.value !== "" && $username.value !== "") {
-            e.preventDefault();
+// Iniciar sesión
+document.getElementById("login-form").addEventListener("submit", (e) => {
 
-            // Leemos el rol de la URL
-            const urlParams = new URLSearchParams(window.location.search);
-            const rol = urlParams.get('rol');
+    e.preventDefault();
 
-            // Redirigimos según el rol
-            if (rol === "gerente") {
-                window.location.href = "admin.html";
-            } else if (rol === "jefe_limpieza") {
-                window.location.href = "jefe_limpieza.html";
-            } else if (rol === "personal_limpieza") {
-                window.location.href = "personal_limpieza.html";
-            } else {
-                // Si no hay rol, lo devolvemos a elegir
-                window.location.href = "rol.html";
-            }
-        }
+    const usuario = $username.value.trim();
+    const password = $password.value;
+
+    if (usuario === "" || password === "") {
+        return;
     }
+
+    // Obtener el rol seleccionado
+    const urlParams = new URLSearchParams(window.location.search);
+    const rol = urlParams.get("rol");
+
+    // Guardar información temporal del usuario
+    sessionStorage.setItem("usuario", usuario);
+    sessionStorage.setItem("rol", rol);
+
+    // Redireccionar según el rol
+    if (rol === "gerente") {
+        window.location.href = "admin.html";
+
+    } else if (rol === "jefe_limpieza") {
+        window.location.href = "jefe_limpieza.html";
+
+    } else if (rol === "personal_limpieza") {
+        window.location.href = "personal_limpieza.html";
+
+    } else {
+        sessionStorage.clear();
+        window.location.href = "rol.html";
+    }
+
 });
