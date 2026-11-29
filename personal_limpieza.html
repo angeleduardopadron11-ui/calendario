@@ -3,126 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>panel del administrador</title>
+    <title>Mis Tareas | BDNAPARTMENTS</title>
+    
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="assets/css/inmueble.css">
+    
+    <!-- 1. Primero cargamos el CSS del admin (que es el que tiene el menú funcional) -->
     <link rel="stylesheet" href="assets/css/admin.css">
+    <!-- 2. Luego nuestro CSS específico para las tarjetas -->
+    <link rel="stylesheet" href="assets/css/personal_limpieza.css">
+    
     <link rel="icon" type="image/png" href="assets/img/logo.png">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.3/html2pdf.bundle.min.js"></script>
 </head>
 <body>
-    <!-- menu hamburguesa -->
+    
+    <!-- MENÚ HAMBURGUESA (Idéntico al de admin.html) -->
     <header>
-        <!-- logo -->
         <img class="logo" src="assets/img/logo.png" alt="logo">
-        <!-- boton de abrir -->
-        <button  id="abrir" class="abrir-menu"><i class="bi bi-list"></i></button>
+        <button id="abrir" class="abrir-menu"><i class="bi bi-list"></i></button>
         
         <nav class="nav" id="nav">
-            <!-- boton de cerrar -->
             <button class="cerrar-menu" id="cerrar"><i class="bi bi-x-circle-fill"></i></button>
-            <!-- enlaces -->
             <ul class="nav-list">
-                <li><a href="#">inicio</a></li>
-                
-                <li><a href="#calendario">Calendario</a></li>
-                
-                <li><a href="login.html">cerrar sesión</a></li>
+                <!-- Adaptamos los enlaces al personal -->
+                <li><a href="personal_limpieza.html">Mis Tareas</a></li>
+                <li><a href="login.html">Cerrar sesión</a></li>
             </ul>
         </nav>
     </header>
-    <!-- calendario -->
-<main class="contenido-principal">
 
-    <section class="seccion-calendario">
-
-        <div class="encabezado-calendario">
-            <h1>Mis Tareas de Limpieza</h1>
-            <p class="subtitulo">Consulta tus apartamentos asignados para hoy.</p>
-        </div>
-
-        <!-- Controles del calendario -->
-        <div class="controles-calendario">
-
-            <div class="navegacion-fechas">
-                <button id="anterior">Anterior</button>
-
-                <h2 id="fecha-actual">Noviembre 2026</h2>
-
-                <button id="siguiente">Siguiente</button>
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido-principal">
+        
+        <!-- Le damos un padding superior en línea para que el header fijo no tape el título -->
+        <section class="seccion-tareas" style="padding: 120px 20px 40px 20px;">
+            
+            <div class="encabezado-tareas">
+                <h1>Mis Tareas de Limpieza</h1>
+                <p>Hola Lucia. Aquí están las limpiezas pendientes para hoy.</p>
             </div>
 
-            <button id="hoy">Hoy</button>
-
-            <!-- Selección de vista -->
-            <div class="selector-vista">
-                <button id="vista-mensual" class="vista-activa">
-                    Mensual
-                </button>
-
-                <button id="vista-semanal">
-                    Semanal
-                </button>
+            <!-- Contenedor donde el JavaScript inyectará las tarjetas -->
+            <div class="grid-tareas" id="lista-tareas">
+                <!-- Vacío por ahora -->
             </div>
-            <!-- Botón para exportar PDF -->
-            <button type="button" id="exportar-pdf">
-            <i class="bi bi-filetype-pdf"></i>
-            Exportar PDF
-            </button>
-        </div>
 
-        <div id="calendario" class="calendario">
-        </div>
+        </section>
 
-    </section>
+    </main>
 
-</main>
-
-<!-- Ventana modal de detalles de reservas y limpieza -->
-<dialog id="modal-evento" class="modal-evento">
-
-    <div class="modal-encabezado">
-
-        <h2 id="modal-titulo">Detalles del evento</h2>
-
-        <button type="button" id="cerrar-modal">
-            &times;
-        </button>
-
-    </div>
-
-    <div class="modal-cuerpo">
-
-        <h3 id="modal-codigo"></h3>
-
-        <div id="modal-contenido"></div>
-
-    </div>
-
-</dialog>
-
-    <!-- ventana modal de las reservas y limpieza -->
-<dialog id="modal-lista-eventos" class="modal-evento">
-
-    <div class="modal-encabezado">
-
-        <h2>Eventos del día</h2>
-
-        <button type="button" id="cerrar-lista-eventos">
-            &times;
-        </button>
-
-    </div>
-
-    <div class="modal-cuerpo">
-
-        <h3 id="fecha-lista-eventos"></h3>
-
-        <div id="contenido-lista-eventos"></div>
-
-    </div>
-
-</dialog>
-    <script type="module" src="assets/js/admin.js"></script>
+    <!-- Cargamos el JS al final con type="module" igual que en admin -->
+    <script type="module" src="assets/js/personal_limpieza.js"></script>
 </body>
 </html>

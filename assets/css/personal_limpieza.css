@@ -1,0 +1,104 @@
+/* --- ESTILOS EXCLUSIVOS PARA LAS TARJETAS DE TAREAS --- */
+
+.encabezado-tareas {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.encabezado-tareas h1 { 
+    font-family: 'Playfair Display', serif; 
+    color: #C6A869; /* Dorado */
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.encabezado-tareas p {
+    color: #7A7A7A;
+    font-weight: 300;
+}
+
+.grid-tareas {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto; 
+}
+
+.card-tarea {
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 20px 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    border-left: 5px solid #C6A869;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-tarea.tarea-completada {
+    border-left-color: #28a745;
+    opacity: 0.7;
+}
+
+.tarea-info h3 {
+    margin: 10px 0 5px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #2C2C2C;
+}
+
+.direccion, .fecha {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: #7A7A7A;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.bg-pendiente { background: #FFF3CD; color: #856404; }
+.bg-exito { background: #D4EDDA; color: #155724; }
+
+.btn-completar {
+    background: #FFFFFF;
+    color: #C6A869;
+    border: 2px solid #C6A869;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s;
+}
+
+.btn-completar:hover {
+    background: #C6A869;
+    color: #FFFFFF;
+}
+
+.texto-exito {
+    color: #28a745;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+@media (max-width: 600px) {
+    .card-tarea {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .btn-completar { width: 100%; }
+}

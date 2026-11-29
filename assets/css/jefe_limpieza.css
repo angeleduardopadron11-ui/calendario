@@ -1,0 +1,105 @@
+/* --- ENCABEZADO Y KPIS --- */
+.encabezado-dashboard {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.encabezado-dashboard h1 { 
+    font-family: 'Playfair Display', serif; 
+    color: #C6A869; 
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.encabezado-dashboard p { color: #7A7A7A; font-weight: 300; }
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto 40px auto;
+}
+
+.kpi-card {
+    background: #FFFFFF;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    border-top: 4px solid #C6A869;
+}
+
+.kpi-card h3 { font-size: 1rem; color: #7A7A7A; margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 1px; }
+.kpi-numero { font-size: 2.5rem; font-weight: 600; margin: 0; font-family: 'Playfair Display', serif; color: #2C2C2C; }
+.text-naranja { color: #e67e22; }
+.text-verde { color: #28a745; }
+
+/* --- TABLA DE GESTIÓN --- */
+.tabla-contenedor {
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.tabla-contenedor h2 {
+    font-family: 'Playfair Display', serif;
+    margin-top: 0;
+    color: #2C2C2C;
+    border-bottom: 2px solid #F8F6F2;
+    padding-bottom: 15px;
+}
+
+.tabla-gestion {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tabla-gestion th {
+    text-align: left;
+    padding: 15px 10px;
+    color: #7A7A7A;
+    font-weight: 500;
+    border-bottom: 2px solid #eee;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.tabla-gestion td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+    color: #2C2C2C;
+}
+
+.badge-estado {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.estado-pendiente { background: #FFF3CD; color: #856404; }
+.estado-completada { background: #D4EDDA; color: #155724; }
+
+/* Botón de reasignar */
+.btn-reasignar {
+    background: transparent;
+    border: 1px solid #C6A869;
+    color: #C6A869;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    transition: all 0.3s;
+}
+
+.btn-reasignar:hover {
+    background: #C6A869;
+    color: white;
+}
