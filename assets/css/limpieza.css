@@ -22,6 +22,7 @@ body {
 }
 
 /* Menú lateral abierto */
+
 .nav.nav-visible {
     right: 0;
     opacity: 1;
@@ -33,7 +34,7 @@ body {
    CONTENEDOR PRINCIPAL
 ================================= */
 
-.contenedor-reservas {
+.contenedor-limpiezas {
     padding: 2rem;
 }
 
@@ -56,16 +57,16 @@ body {
 }
 
 /* =================================
-   BOTÓN NUEVA RESERVA
+   BOTÓN NUEVA LIMPIEZA
 ================================= */
 
-.acciones-reservas {
+.acciones-limpiezas {
     display: flex;
     justify-content: flex-end;
     margin-bottom: 1.5rem;
 }
 
-.btn-nueva-reserva {
+.btn-nueva-limpieza {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -79,25 +80,31 @@ body {
     transition: background-color .3s ease;
 }
 
-.btn-nueva-reserva:hover {
+.btn-nueva-limpieza:hover {
     background-color: #806448;
 }
 
-/* listado de reservas */
+/* =================================
+   LISTADO DE LIMPIEZAS
+================================= */
+
 .seccion-listado h2 {
     font-size: 1.3rem;
     color: #292723;
     margin-bottom: 1.2rem;
 }
 
-.lista-reservas {
+.lista-limpiezas {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.5rem;
 }
 
-/* tarjeta de reservas */
-.card-reserva {
+/* =================================
+   TARJETAS DE LIMPIEZA
+================================= */
+
+.card-limpieza {
     background-color: #FFFFFF;
     border: 1px solid #E5DED3;
     border-radius: 12px;
@@ -107,14 +114,14 @@ body {
                 box-shadow .2s ease;
 }
 
-.card-reserva:hover {
+.card-limpieza:hover {
     transform: translateY(-3px);
     box-shadow: 0 7px 18px rgba(41, 39, 35, 0.10);
 }
 
 /* Encabezado de la tarjeta */
 
-.reserva-encabezado {
+.limpieza-encabezado {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -122,32 +129,21 @@ body {
     margin-bottom: 1rem;
 }
 
-.reserva-codigo {
+.limpieza-codigo {
     color: #806448;
     font-size: .85rem;
     font-weight: bold;
 }
 
-/* Estado de la reserva */
-
-.estado-reserva {
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: .75rem;
-    font-weight: bold;
-    background-color: #E8F4E9;
-    color: #285D33;
-}
-
 /* Información */
 
-.reserva-inmueble {
+.limpieza-inmueble {
     font-size: 1.1rem;
     margin-bottom: 1rem;
     color: #292723;
 }
 
-.reserva-detalles {
+.limpieza-detalles {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -155,15 +151,17 @@ body {
     font-size: .9rem;
 }
 
-.reserva-detalles p {
+.limpieza-detalles p {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-/* Acciones */
+/* =================================
+   BOTONES DE LAS TARJETAS
+================================= */
 
-.botones-reserva {
+.botones-limpieza {
     display: flex;
     justify-content: flex-end;
     flex-wrap: wrap;
@@ -173,7 +171,7 @@ body {
     border-top: 1px solid #E5DED3;
 }
 
-.botones-reserva button {
+.botones-limpieza button {
     padding: 8px 12px;
     border: none;
     border-radius: 6px;
@@ -181,7 +179,7 @@ body {
     font-size: .8rem;
 }
 
-/* Botón ver detalles */
+/* Botón detalles */
 
 .btn-detalles {
     background-color: #F3E9DC;
@@ -195,25 +193,24 @@ body {
     color: white;
 }
 
-/* Botón cancelar */
+/* Botón eliminar */
 
-.btn-cancelar {
+.btn-eliminar {
     background-color: #F8E5E3;
     color: #A33D35;
 }
 
 .btn-detalles:hover,
 .btn-editar:hover,
-.btn-cancelar:hover {
+.btn-eliminar:hover {
     filter: brightness(.95);
 }
 
-
 /* =================================
-   VENTANA MODAL DE RESERVAS
+   VENTANA MODAL DE LIMPIEZAS
 ================================= */
 
-.modal-reserva {
+.modal-limpieza {
     width: 90%;
     max-width: 550px;
     max-height: 90vh;
@@ -227,15 +224,15 @@ body {
     overflow: auto;
 }
 
-/* Fondo oscuro detrás de la ventana */
+/* Fondo oscuro detrás del modal */
 
-.modal-reserva::backdrop {
+.modal-limpieza::backdrop {
     background-color: rgba(0, 0, 0, 0.5);
 }
 
 /* Encabezado del modal */
 
-.modal-reserva .modal-encabezado {
+.modal-limpieza .modal-encabezado {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -243,12 +240,12 @@ body {
     background-color: #F3E9DC;
 }
 
-.modal-reserva .modal-encabezado h2 {
+.modal-limpieza .modal-encabezado h2 {
     font-size: 1.3rem;
     color: #806448;
 }
 
-.modal-reserva .modal-encabezado button {
+.modal-limpieza .modal-encabezado button {
     border: none;
     background: transparent;
     color: #696259;
@@ -256,13 +253,15 @@ body {
     cursor: pointer;
 }
 
-.modal-reserva .modal-encabezado button:hover {
+.modal-limpieza .modal-encabezado button:hover {
     color: #AF8D6A;
 }
 
-/* Formulario */
+/* =================================
+   FORMULARIO
+================================= */
 
-.form-reserva {
+.form-limpieza {
     padding: 1.5rem;
 }
 
@@ -280,7 +279,8 @@ body {
 }
 
 .campo-formulario input,
-.campo-formulario select {
+.campo-formulario select,
+.campo-formulario textarea {
     width: 100%;
     padding: 11px 12px;
     border: 1px solid #E5DED3;
@@ -289,15 +289,32 @@ body {
     color: #292723;
     font-size: .95rem;
     outline: none;
+    font-family: inherit;
+}
+
+.campo-formulario textarea {
+    resize: vertical;
 }
 
 .campo-formulario input:focus,
-.campo-formulario select:focus {
+.campo-formulario select:focus,
+.campo-formulario textarea:focus {
     border-color: #AF8D6A;
     background-color: #FFFFFF;
 }
 
-/* Botones del formulario */
+/* Horario fijo */
+
+.campo-formulario input[readonly] {
+    background-color: #F3E9DC;
+    color: #806448;
+    font-weight: bold;
+    cursor: default;
+}
+
+/* =================================
+   BOTONES DEL FORMULARIO
+================================= */
 
 .acciones-formulario {
     display: flex;
@@ -336,4 +353,37 @@ body {
 
 .acciones-formulario .btn-guardar:hover {
     background-color: #806448;
+}
+
+/* =================================
+   DISEÑO RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    .contenedor-limpiezas {
+        padding: 1.2rem;
+    }
+
+    .encabezado-pagina h1 {
+        font-size: 1.5rem;
+    }
+
+    .acciones-limpiezas {
+        justify-content: stretch;
+    }
+
+    .btn-nueva-limpieza {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .lista-limpiezas {
+        grid-template-columns: 1fr;
+    }
+
+    .acciones-formulario button {
+        flex: 1;
+    }
+
 }

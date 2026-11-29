@@ -16,6 +16,21 @@ export function iniciarModales() {
     const contenidoListaEventos = document.querySelector("#contenido-lista-eventos");
 
 
+    // OBTENER EL NOMBRE DEL INMUEBLE
+function obtenerNombreInmueble(inmueble) {
+
+    if (typeof inmueble === "string") {
+        return inmueble;
+    }
+
+    return [
+        inmueble.nombre,
+        inmueble.numero
+    ].filter(Boolean).join(" - ");
+
+}
+
+
 // abre la ventana modal de los detalles
 
     function abrirModal(evento) {
@@ -29,30 +44,38 @@ export function iniciarModales() {
 
         modalContenido.innerHTML = "";
 
-        const detalles = [
-            ["Inmueble", evento.inmueble.nombre],
-            ["Apartamento", evento.inmueble.numero],
-            ["Ubicación", evento.inmueble.ubicacion]
-        ];
+        const detalles = [];
 
-        if (evento.tipo === "reserva") {
+if (evento.tipo === "reserva") {
 
-            detalles.push(
-                ["Fecha de entrada", evento.entrada],
-                ["Fecha de salida", evento.salida],
-                ["Hora de salida", evento.hora],
-                ["Estado", evento.estado]
-            );
+    detalles.push(
+        ["Inmueble", evento.inmueble.nombre],
+        ["Apartamento", evento.inmueble.numero],
+        ["Ubicación", evento.inmueble.ubicacion],
+        ["Fecha de entrada", evento.entrada],
+        ["Fecha de salida", evento.salida],
+        ["Hora de salida", evento.hora],
+        ["Estado", evento.estado]
+    );
 
-        } else {
+} else {
 
-            detalles.push(
-                ["Horario", evento.hora],
-                ["Empleado asignado", evento.empleado],
-                ["Estado", evento.estado]
-            );
+    const fecha = new Date(evento.fecha + "T00:00:00");
 
-        }
+    const fechaFormateada = new Intl.DateTimeFormat("es-ES", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+    }).format(fecha);
+
+    detalles.push(
+        ["Inmueble", obtenerNombreInmueble(evento.inmueble)],
+        ["Fecha", fechaFormateada],
+        ["Horario", evento.hora],
+        ["Observaciones", evento.observaciones || "Sin observaciones"]
+    );
+
+}
 
         detalles.forEach(([etiqueta, valor]) => {
 
@@ -100,11 +123,13 @@ export function iniciarModales() {
 
             const propiedad = document.createElement("small");
 
-            propiedad.textContent =
-                `${evento.inmueble.nombre} - ${evento.inmueble.numero}`;
+            propiedad.textContent = obtenerNombreInmueble(evento.inmueble);
 
             const hora = document.createElement("small");
-            hora.textContent = evento.hora;
+
+            hora.textContent = evento.tipo === "reserva"
+            ? evento.hora
+            : `${evento.horaInicio} - ${evento.horaFin}`;
 
             elemento.appendChild(titulo);
             elemento.appendChild(propiedad);

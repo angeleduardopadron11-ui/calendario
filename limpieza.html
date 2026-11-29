@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de Limpiezas | BDN Apartments</title>
+
+    <!-- Iconos -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="assets/css/inmueble.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/limpieza.css">
+
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="header-top">
+
+        <img
+            class="logo"
+            src="assets/img/logo.png"
+            alt="BDN Apartments"
+        >
+
+        <button id="abrir" class="abrir-menu">
+            <i class="bi bi-list"></i>
+        </button>
+
+    </header>
+
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav class="nav" id="nav">
+
+        <button class="cerrar-menu" id="cerrar">
+            <i class="bi bi-x-lg"></i>
+        </button>
+
+        <ul class="nav-list">
+
+            <li><a href="#">Perfil</a></li>
+
+            <li><a href="admin.html">Calendario</a></li>
+
+            <li><a href="inmueble.html">Inmuebles</a></li>
+
+            <li><a href="limpiezas.html">Limpiezas</a></li>
+
+            <li><a href="login.html">Cerrar sesión</a></li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenedor-limpiezas">
+
+        <!-- ENCABEZADO DE LA PÁGINA -->
+        <header class="encabezado-pagina">
+
+            <h1>Gestión de Limpiezas</h1>
+
+            <p>
+                Administra las limpiezas programadas de los inmuebles
+                de BDN Apartments.
+            </p>
+
+        </header>
+
+
+        <!-- BOTÓN PARA AGREGAR LIMPIEZA -->
+        <section class="acciones-limpiezas">
+
+            <button id="nueva-limpieza" class="btn-nueva-limpieza">
+
+                <i class="bi bi-plus-circle"></i>
+
+                Nueva limpieza
+
+            </button>
+
+        </section>
+
+
+        <!-- LISTADO DE LIMPIEZAS -->
+        <section class="seccion-listado">
+
+            <h2>Limpiezas programadas</h2>
+
+            <div id="lista-limpiezas" class="lista-limpiezas">
+
+                <!-- Aquí aparecerán las limpiezas mediante JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- VENTANA MODAL: NUEVA LIMPIEZA -->
+        <dialog id="modal-limpieza" class="modal-limpieza">
+
+            <div class="modal-encabezado">
+
+                <h2>Nueva limpieza</h2>
+
+                <button type="button" id="cerrar-modal">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+
+            </div>
+
+
+            <!-- FORMULARIO -->
+            <form id="form-limpieza" class="form-limpieza">
+
+                <!-- INMUEBLE -->
+                <div class="campo-formulario">
+
+                    <label for="inmueble">
+                        Inmueble
+                    </label>
+
+                    <select id="inmueble" required>
+
+                        <option value="">
+                            Seleccionar inmueble
+                        </option>
+
+                        <option value="Apartamento Barcelona 01">
+                            Apartamento Barcelona 01
+                        </option>
+
+                        <option value="Apartamento Barcelona 02">
+                            Apartamento Barcelona 02
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- FECHA DE LIMPIEZA -->
+                <div class="campo-formulario">
+
+                    <label for="fecha-limpieza">
+                        Fecha de limpieza
+                    </label>
+
+                    <input
+                        type="date"
+                        id="fecha-limpieza"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- HORARIO DE LIMPIEZA -->
+                <div class="campo-formulario">
+
+                    <label>
+                        Horario de limpieza
+                    </label>
+
+                    <input
+                        type="text"
+                        value="11:00 AM - 2:00 PM"
+                        readonly
+                    >
+
+                </div>
+
+                <!-- OBSERVACIONES -->
+                <div class="campo-formulario">
+
+                    <label for="observaciones">
+                        Observaciones
+                    </label>
+
+                    <textarea
+                        id="observaciones"
+                        rows="3"
+                        placeholder="Detalles adicionales de la limpieza..."
+                    ></textarea>
+
+                </div>
+
+                <!-- BOTONES DEL FORMULARIO -->
+                <div class="acciones-formulario">
+
+                    <button
+                        type="button"
+                        id="cancelar-formulario"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn-guardar">
+
+                        <i class="bi bi-check-circle"></i>
+
+                        Guardar limpieza
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </dialog>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="assets/js/limpieza.js"></script>
+
+</body>
+</html>

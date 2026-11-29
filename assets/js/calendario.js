@@ -1,3 +1,4 @@
+import { obtenerLimpiezas } from "./limpiezasStorage.js";
 //funciones de las ventanas modales
 let abrirModal;
 let abrirListaEventos;
@@ -68,20 +69,6 @@ const eventos = [
     },
 
     {
-        fecha: "2026-11-23",
-
-        inmueble: {
-            nombre: "Edificio Mar",
-            numero: "Apartamento 01",
-            ubicacion: "Badalona, España"
-        },
-
-        hora: "12:00",
-        empleado: "Clara",
-        estado: "Pendiente"
-    },
-
-    {
         id: 3,
         tipo: "reserva",
         codigo: "R-002",
@@ -119,22 +106,45 @@ const eventos = [
     salida: "26/11/2026",
     hora: "13:00",
     estado: "Confirmada"
-},
+}
 
-{
-    fecha: "2026-11-24",
-
-    inmueble: {
-        nombre: "Residencial Sol",
-        numero: "Apartamento 02",
-        ubicacion: "Badalona, España"
-    },
-
-    hora: "15:00",
-    empleado: "Rosa",
-    estado: "Pendiente"
-},
 ];
+
+// OBTENER TODOS LOS EVENTOS DEL CALENDARIO
+function obtenerEventosCalendario() {
+
+    // Recuperar limpiezas guardadas
+    const limpiezasGuardadas = obtenerLimpiezas();
+
+    // Adaptar las limpiezas al formato del calendario
+    const limpiezasCalendario = limpiezasGuardadas.map(limpieza => {
+
+        return {
+            tipo: "limpieza",
+            codigo: limpieza.codigo,
+            fecha: limpieza.fecha,
+
+            inmueble: {
+                nombre: limpieza.inmueble,
+                numero: "",
+                ubicacion: ""
+            },
+
+            hora: `${limpieza.horaInicio} - ${limpieza.horaFin}`,
+            horaInicio: limpieza.horaInicio,
+            horaFin: limpieza.horaFin,
+            observaciones: limpieza.observaciones
+        };
+
+    });
+
+    // Unir reservas y limpiezas
+    return [
+        ...eventos,
+        ...limpiezasCalendario
+    ];
+
+}
 
 function generarCalendario(){
 
@@ -445,7 +455,7 @@ function mostrarEventos(casilla, fecha) {
     const fechaBuscada = fechaClave(fecha);
 
     
-const eventosDelDia = eventos.filter(evento => {
+const eventosDelDia = obtenerEventosCalendario().filter(evento => {
 
     // No mostrar reservas canceladas
     if (evento.estado === "Cancelada") {
@@ -491,23 +501,40 @@ const eventosDelDia = eventos.filter(evento => {
         titulo.textContent =
             evento.tipo === "reserva" ? "Reserva" : "Limpieza";
 
-        const propiedad = document.createElement("small");
+        // INMUEBLE
+const propiedad = document.createElement("small");
 
-        propiedad.textContent =
-            `${evento.inmueble.nombre} - ${evento.inmueble.numero}`;
+if (evento.tipo === "reserva") {
 
-        const ubicacion = document.createElement("small");
+    propiedad.textContent =
+        `${evento.inmueble.nombre} - ${evento.inmueble.numero}`;
 
-        ubicacion.textContent = evento.inmueble.ubicacion;
+} else {
 
-        const hora = document.createElement("small");
+    propiedad.textContent = evento.inmueble.nombre;
 
-        hora.textContent = evento.hora;
+}
 
-        elemento.appendChild(titulo);
-        elemento.appendChild(propiedad);
-        elemento.appendChild(ubicacion);
-        elemento.appendChild(hora);
+// UBICACIÓN
+elemento.appendChild(titulo);
+elemento.appendChild(propiedad);
+
+if (evento.tipo === "reserva") {
+
+    const ubicacion = document.createElement("small");
+
+    ubicacion.textContent = evento.inmueble.ubicacion;
+
+    elemento.appendChild(ubicacion);
+
+}
+
+// HORARIO
+const hora = document.createElement("small");
+
+hora.textContent = evento.hora;
+
+elemento.appendChild(hora);
 
         elemento.style.cursor = "pointer";
 

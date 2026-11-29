@@ -1,7 +1,3 @@
-/* =================================
-   ARCHIVO PRINCIPAL DEL ADMINISTRADOR
-================================= */
-
 // Importar módulos
 import { iniciarMenu } from "./menu.js";
 
