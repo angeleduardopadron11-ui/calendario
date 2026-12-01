@@ -1,0 +1,20 @@
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: calendario_frontend
+    ports:
+      - "5500:80"
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: calendario_backend
+    ports:
+      - "8000:8000"
+
