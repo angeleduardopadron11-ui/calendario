@@ -1,82 +1,146 @@
-/* 1. Variables para mantener colores consistentes (Optimización DRY: Don't Repeat Yourself) */
-:root {
-    --color-fondo: #f4f7f6;
-    --color-primario: #2C2C2C;
-    --color-tarjeta: #ffffff;
-    --color-texto: #7A7A7A;
-    --color-hover: #B39557;
-}
-
-/* 2. Reset básico para evitar márgenes raros */
-* {
-    box-sizing: border-box;
+body {
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Montserrat', sans-serif;
+    background-image: url('../img/fondo-rol.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    overflow: hidden; 
 }
 
-/* 3. Centrado perfecto del contenido en la pantalla */
-body {
-    background-color: #FEFAF3;
+.header-logo {
+    position: absolute; 
+    top: 30px;          
+    right: 40px;        
+    z-index: 999; /* Nos aseguramos de que esté por encima de absolutamente todo */
+    padding: 10px 15px; /* Un poco de espacio alrededor del logo */
+}
+
+.header-logo img {
+    height: 160px;       
+    width: auto;        
+    display: block; /* Evita espacios en blanco extraños debajo de la imagen */
+}
+
+.header-logo img:hover {
+    transform: scale(1.05); 
+}
+
+
+.capa-opaca {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: #777a;
+    z-index: 1; 
+}
+
+
+.contenedor-principal {
+    position: relative; /* Para que esté por encima de la capa opaca */
+    z-index: 2; /* Por encima de la capa opaca */
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 100vh; /* Ocupa el 100% de la altura de la ventana */
+    height: 100vh;
     padding: 20px;
+    box-sizing: border-box;
 }
 
-/* 4. Contenedor principal */
-.contenedor-principal {
-    max-width: 1000px;
-    width: 100%;
+.encabezado {
     text-align: center;
+    margin-bottom: 50px;
 }
 
 .encabezado h1 {
-    color: var(--color-primario);
-    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif; 
+    color: #C6A869;
+    font-size: 3rem;
+    margin: 0 0 10px 0;
 }
 
 .encabezado p {
-    color: var(--color-texto);
-    margin-bottom: 40px;
+    color: #ddd;
+    font-size: 1.2rem;
 }
 
-/* 5. LA CLAVE: CSS Grid para las tarjetas */
+
 .grid-roles {
-    display: grid;
-    /* repeat(auto-fit): Crea tantas columnas como quepan.
-       minmax(250px, 1fr): Mínimo 250px de ancho, máximo el espacio disponible. */
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
-/* 6. Estilo de cada Tarjeta */
 .tarjeta-rol {
-    background-color: var(--color-tarjeta);
-    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.9); 
+    backdrop-filter: blur(10px); 
+    border: 1px solid rgba(198, 168, 105, 0.3);
     border-radius: 12px;
-    text-decoration: none; /* Quita el subrayado azul de los enlaces */
-    color: var(--color-texto);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* Sombra suave */
-    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animación fluida */
-    border: 2px solid transparent;
+    padding: 40px 30px;
+    width: 250px;
+    text-align: center;
+    text-decoration: none;
+    color: #2C2C2C;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+}
+
+.tarjeta-rol:hover {
+    transform: translateY(-15px) scale(1.05); 
+    box-shadow: 0 20px 40px rgba(198, 168, 105, 0.2);
+    border-color: #C6A869;
+}
+
+.icono-rol {
+    font-size: 3rem;
+    color: #C6A869;
+    margin-bottom: 20px;
 }
 
 .tarjeta-rol h2 {
-    color: var(--color-primario);
-    margin-bottom: 10px;
-    font-size: 1.4rem;
+    margin: 0 0 10px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
 }
 
 .tarjeta-rol p {
+    margin: 0;
+    color: #7A7A7A;
     font-size: 0.9rem;
-    color: #666;
 }
 
-/* 7. Efecto al pasar el mouse (Hover) */
-.tarjeta-rol:hover {
-    transform: translateY(-5px); /* La tarjeta sube 5px */
-    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1); /* La sombra se hace más grande */
-    border-color: var(--color-hover); /* Borde azul al seleccionar */
+
+@keyframes subirYAparecer {
+    0% {
+        opacity: 0;
+        transform: translateY(40px); 
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0); 
+    }
 }
+
+/* Adaptación para celulares */
+@media (max-width: 768px) {
+    .header-logo {
+        top: 20px;
+        right: 20px;
+    }
+    .header-logo img {
+        height: 40px;
+    }
+}
+
+.animar-arriba {
+    opacity: 0; 
+    animation: subirYAparecer 0.8s ease-out forwards;
+}
+
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }

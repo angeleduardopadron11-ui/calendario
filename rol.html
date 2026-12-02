@@ -4,35 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seleccionar Rol | BDNAPARTMENTS</title>
-    <!-- Vinculamos el CSS externo  -->
     <link rel="stylesheet" href="assets/css/roles.css">
 </head>
 <body>
+    <header class="header-logo">
+        <img src="assets/img/logo.png" alt="BDNAPARTMENTS Logo">
+    </header>
+    <!-- Capa opaca sobre la imagen de fondo -->
+    <div class="capa-opaca"></div>
 
-    <!-- Etiqueta semántica para el contenido principal -->
     <main class="contenedor-principal">
         
-        <header class="encabezado">
+        <!-- Animación 1: El encabezado baja suavemente -->
+        <header class="encabezado animar-arriba">
             <h1>Bienvenido a BDNAPARTMENTS</h1>
             <p>Por favor, selecciona tu rol para iniciar sesión</p>
         </header>
 
-        <section class="grid-roles" aria-label="Selección de roles">
+        <section class="grid-roles">
             
-            <!-- Opción 1: Gerente -->
-            <a href="login.html?rol=gerente" class="tarjeta-rol">
+            
+            <a href="login.html?rol=gerente" class="tarjeta-rol animar-arriba delay-1">
+                <div class="icono-rol"><i class="bi bi-briefcase"></i></div>
                 <h2>Gerente</h2>
                 <p>Administración General</p>
             </a>
 
-            <!-- Opción 2: Jefe de Limpieza -->
-            <a href="login.html?rol=jefe_limpieza" class="tarjeta-rol">
+            <a href="login.html?rol=jefe_limpieza" class="tarjeta-rol animar-arriba delay-2">
+                <div class="icono-rol"><i class="bi bi-clipboard-check"></i></div>
                 <h2>Jefe de Limpieza</h2>
                 <p>Empresa Proveedora</p>
             </a>
 
-            <!-- Opción 3: Personal de Limpieza -->
-            <a href="login.html?rol=personal_limpieza" class="tarjeta-rol">
+            <a href="login.html?rol=personal_limpieza" class="tarjeta-rol animar-arriba delay-3">
+                <div class="icono-rol"><i class="bi bi-brush"></i></div>
                 <h2>Personal de Limpieza</h2>
                 <p>Equipo Operativo</p>
             </a>
@@ -41,5 +46,7 @@
 
     </main>
 
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </body>
 </html>
