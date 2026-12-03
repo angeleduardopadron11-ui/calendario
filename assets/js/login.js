@@ -45,3 +45,30 @@ document.getElementById("login-form").addEventListener("submit", (e) => {
     }
 
 });
+
+//ventana modal para recuperar contraseña
+// =================================
+// MODAL RECUPERAR CONTRASEÑA
+// =================================
+
+const $abrirRecuperacion = document.getElementById("abrir-recuperacion");
+const $modalRecuperacion = document.getElementById("modal-recuperacion");
+const $cerrarModal = document.getElementById("cerrar-modal");
+
+// Abrir modal
+$abrirRecuperacion.addEventListener("click", (e) => {
+    e.preventDefault();
+    $modalRecuperacion.style.display = "flex";
+});
+
+// Cerrar modal con la X
+$cerrarModal.addEventListener("click", () => {
+    $modalRecuperacion.style.display = "none";
+});
+
+// Cerrar modal al pulsar fuera de su contenido
+$modalRecuperacion.addEventListener("click", (e) => {
+    if (e.target === $modalRecuperacion) {
+        $modalRecuperacion.style.display = "none";
+    }
+});
