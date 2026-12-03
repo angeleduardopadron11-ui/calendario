@@ -9,12 +9,18 @@ body{
     min-height: 100vh;
     background-color: #FEFAF3;
     color: #292723;
+    margin: 0;
+    padding: 0;
+    height: 100vh;       /* Ocupa exactamente el 100% del alto de la pantalla */
+    overflow: hidden;    /* Prohíbe el scroll */
+    display: flex;
+    flex-direction: column;
 }
 
 /* crea la estructura dividida */
-.wrapper{
+.wrapper {
     display: flex;
-    min-height: 100vh;
+    flex: 1; /* ¡CAMBIO CLAVE! Ocupa el espacio sobrante, no el 100% */
     width: 100%;
 }
 
@@ -40,7 +46,7 @@ body{
     background-position: center;
     background-repeat: no-repeat;
 
-    height: 100vh;
+    height: 100%;
     overflow: hidden;
 
     /* Sombra suave */
@@ -174,6 +180,18 @@ form input[type="password"]:focus{
     box-shadow: 0 0 0 3px rgba(175, 141, 106, 0.22);
 }
 
+
+.footer-bdn {
+    text-align: center;
+    color: #7A7A7A;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    padding: 15px 20px;
+    margin-top: 0; 
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #f4f4f4; 
+}
 .box-visible {
     width: 100%;
     display: flex;

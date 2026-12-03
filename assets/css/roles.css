@@ -113,6 +113,18 @@ body {
 }
 
 
+.footer-bdn {
+    position: absolute; /* O fixed si quieres que siempre esté visible */
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: #1f1f1f;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    z-index: 10;
+}
+
+
 @keyframes subirYAparecer {
     0% {
         opacity: 0;

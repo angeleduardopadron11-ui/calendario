@@ -69,6 +69,19 @@
     text-transform: uppercase;
 }
 
+/* --- FOOTER CORREGIDO --- */
+.footer-bdn {
+    text-align: center;
+    color: #7A7A7A;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    padding: 30px 20px;
+    margin-top: 50px; /* Separación de la tabla */
+    width: 100%;
+    box-sizing: border-box;
+    border-top: 1px solid rgba(198, 168, 105, 0.2); /* Línea dorada sutil */
+}
+
 .tabla-gestion td {
     padding: 15px 10px;
     border-bottom: 1px solid #eee;
