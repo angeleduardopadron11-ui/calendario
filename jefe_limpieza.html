@@ -19,15 +19,17 @@
     
     <!-- MENÚ HAMBURGUESA -->
     <header>
-        <img class="logo" src="assets/img/logo.png" alt="logo">
+       
         <button id="abrir" class="abrir-menu"><i class="bi bi-list"></i></button>
         
+        <img class="logo" src="assets/img/logo.png" alt="logo">
+
         <nav class="nav" id="nav">
             <button class="cerrar-menu" id="cerrar"><i class="bi bi-x-circle-fill"></i></button>
             <ul class="nav-list">
                 <li><a href="perfil.html">Perfil</a></li>
                 <li><a href="jefe_limpieza.html">Panel de Control</a></li>
-                <li><a href="login.html">Cerrar sesión</a></li>
+                <li><a href="rol.html">Cerrar sesión</a></li>
             </ul>
         </nav>
     </header>
@@ -57,23 +59,63 @@
                 </div>
             </div>
 
-            <!-- Tabla de Gestión -->
-            <div class="tabla-contenedor">
-                <h2>Estado del Equipo</h2>
-                <table class="tabla-gestion">
-                    <thead>
-                        <tr>
-                            <th>Propiedad</th>
-                            <th>Fecha</th>
-                            <th>Operario Asignado</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="cuerpo-tabla">
-                        <!-- JS inyectará las filas aquí -->
-                    </tbody>
-                </table>
+                        <!-- ZONA INFERIOR: Tabla y Actividad Reciente -->
+            <div class="dashboard-grid">
+                
+                <!-- COLUMNA IZQUIERDA: Tabla de Gestión -->
+                <div class="tabla-contenedor">
+                    <h2>Estado del Equipo</h2>
+                    <table class="tabla-gestion">
+                        <thead>
+                            <tr>
+                                <th>Propiedad</th>
+                                <th>Fecha</th>
+                                <th>Operario</th>
+                                <th>Estado</th>
+                                <th>Completado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-tabla">
+                            <!-- JS inyectará las filas aquí -->
+                        </tbody>
+                    </table>
+                    
+                    <!-- Controles de Paginación -->
+                    <div class="paginacion">
+                        <button id="btn-anterior" class="btn-pagina" disabled><i class="bi bi-chevron-left"></i> Anterior</button>
+                        <span id="info-pagina">Página 1</span>
+                        <button id="btn-siguiente" class="btn-pagina">Siguiente <i class="bi bi-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA: Actividad Reciente (Para quitar lo simple) -->
+                <div class="panel-actividad">
+                    <h2>Actividad Reciente</h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-icon bg-exito"><i class="bi bi-check-lg"></i></div>
+                            <div class="timeline-content">
+                                <p><strong>María G.</strong> completó la limpieza en <em>Apto Playa</em>.</p>
+                                <span>Hace 10 min</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon bg-pendiente"><i class="bi bi-person-plus"></i></div>
+                            <div class="timeline-content">
+                                <p>Nueva tarea asignada a <strong>Pedro R.</strong></p>
+                                <span>Hace 1 hora</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon" style="background:#fee2e2; color:#991b1b;"><i class="bi bi-exclamation-triangle"></i></div>
+                            <div class="timeline-content">
+                                <p>Incidencia reportada en <em>Estudio Rambla</em>.</p>
+                                <span>Hace 2 horas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
         </section>
