@@ -1,38 +1,54 @@
-// 1. Importamos y ejecutamos el menú modular
 import { iniciarMenu } from "./menu.js";
 iniciarMenu();
 
-// --- DATOS SIMULADOS ---
-const tareasEquipo = [
-    { id: 1, propiedad: "Apto Badalona Centro", fecha: "29 Nov", operario: "María G.", estado: "Pendiente" },
-    { id: 2, propiedad: "Rental unit Santa Coloma", fecha: "29 Nov", operario: "Pedro R.", estado: "Completada" },
-    { id: 3, propiedad: "Apto Playa Badalona", fecha: "30 Nov", operario: "María G.", estado: "Pendiente" },
-    { id: 4, propiedad: "Estudio Rambla", fecha: "30 Nov", operario: "Lucía M.", estado: "Completada" },
-    { id: 5, propiedad: "Loft Gracia", fecha: "01 Dic", operario: "Carlos T.", estado: "Pendiente" },
-    { id: 6, propiedad: "Casa Badalona", fecha: "02 Dic", operario: "Ana P.", estado: "Pendiente" },
-    { id: 7, propiedad: "Piso Centro", fecha: "02 Dic", operario: "Pedro R.", estado: "Completada" }
-];
-
-// --- LÓGICA DE PAGINACIÓN ---
 const filasPorPagina = 4;
 let paginaActual = 1;
+let todasLasTareas = []; // Aquí se guardarán los datos que vengan de Python
 
 const cuerpoTabla = document.getElementById('cuerpo-tabla');
 const btnAnterior = document.getElementById('btn-anterior');
 const btnSiguiente = document.getElementById('btn-siguiente');
 const infoPagina = document.getElementById('info-pagina');
 
+// 1. Petición GET a Django para traer los datos reales
+async function cargarDatos() {
+    try {
+        // Hacemos la petición a nuestra API en Python
+        const response = await fetch('http://127.0.0.1:8000/api/jefe/');
+        const data = await response.json();
+
+        // Actualizamos los números de arriba con lo que dice Python
+        document.getElementById('kpi-total').textContent = data.kpis.total;
+        document.getElementById('kpi-pendientes').textContent = data.kpis.pendientes;
+        document.getElementById('kpi-completados').textContent = data.kpis.completadas;
+
+        // Guardamos las tareas y dibujamos la tabla
+        todasLasTareas = data.tareas;
+        renderizarTabla();
+
+    } catch (error) {
+        console.error("Error conectando a Django. ¿El servidor está encendido?", error);
+        alert("No se pudo conectar con el servidor de Django. Revisa la terminal.");
+    }
+}
+
+// 2. Dibujar la tabla con paginación
 function renderizarTabla() {
     cuerpoTabla.innerHTML = '';
     
     const inicio = (paginaActual - 1) * filasPorPagina;
     const fin = inicio + filasPorPagina;
-    const tareasPagina = tareasEquipo.slice(inicio, fin);
+    const tareasPagina = todasLasTareas.slice(inicio, fin);
+
+    // Si no hay tareas en la base de datos
+    if (todasLasTareas.length === 0) {
+        cuerpoTabla.innerHTML = `<tr><td colspan="5" style="text-align:center;">No hay tareas registradas en la base de datos.</td></tr>`;
+        actualizarControles();
+        return;
+    }
 
     tareasPagina.forEach(tarea => {
         const claseEstado = tarea.estado === 'Completada' ? 'estado-completada' : 'estado-pendiente';
-        
-        // Si está completada, el checkbox estará marcado (checked)
         const isChecked = tarea.estado === 'Completada' ? 'checked' : '';
 
         cuerpoTabla.innerHTML += `
@@ -42,9 +58,8 @@ function renderizarTabla() {
                 <td>${tarea.operario}</td>
                 <td><span class="badge-estado ${claseEstado}">${tarea.estado}</span></td>
                 <td style="text-align: center;">
-                    <!-- AQUÍ ESTÁ EL CAMBIO: Ahora es un checkbox -->
                     <input type="checkbox" class="check-tarea" ${isChecked} 
-                           onchange="cambiarEstado(${tarea.id}, this.checked)">
+                           onchange="actualizarEstadoPython(${tarea.id}, this.checked)">
                 </td>
             </tr>
         `;
@@ -54,37 +69,40 @@ function renderizarTabla() {
 }
 
 function actualizarControles() {
-    const totalPaginas = Math.ceil(tareasEquipo.length / filasPorPagina);
+    const totalPaginas = Math.ceil(todasLasTareas.length / filasPorPagina) || 1;
     infoPagina.textContent = `Página ${paginaActual} de ${totalPaginas}`;
     btnAnterior.disabled = paginaActual === 1;
-    btnSiguiente.disabled = paginaActual === totalPaginas;
+    btnSiguiente.disabled = paginaActual === totalPaginas || totalPaginas === 0;
 }
 
-// Función modificada: Recibe si el checkbox está marcado (true) o no (false)
-window.cambiarEstado = function(id, isChecked) {
-    const tarea = tareasEquipo.find(t => t.id === id);
-    if(tarea) {
-        // Si está marcado, es Completada. Si no, es Pendiente.
-        tarea.estado = isChecked ? 'Completada' : 'Pendiente';
-        renderizarTabla(); 
+// 3. Enviar el cambio del checkbox a Python (POST)
+window.actualizarEstadoPython = async function(id, isChecked) {
+    const nuevoEstado = isChecked ? 'COMPLETADA' : 'PENDIENTE';
+    
+    try {
+        // Le decimos a Django que actualice la tarea
+        await fetch(`http://127.0.0.1:8000/api/jefe/tarea/${id}/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ estado: nuevoEstado })
+        });
+        
+        // Volvemos a pedir los datos a Python para actualizar los KPIs
+        cargarDatos(); 
+        
+    } catch (error) {
+        console.error("Error al actualizar el estado en la BD:", error);
     }
 }
 
-// Eventos de los botones de paginación
+// Eventos de paginación
 btnAnterior.addEventListener('click', () => {
-    if (paginaActual > 1) {
-        paginaActual--;
-        renderizarTabla();
-    }
+    if (paginaActual > 1) { paginaActual--; renderizarTabla(); }
 });
-
 btnSiguiente.addEventListener('click', () => {
-    const totalPaginas = Math.ceil(tareasEquipo.length / filasPorPagina);
-    if (paginaActual < totalPaginas) {
-        paginaActual++;
-        renderizarTabla();
-    }
+    const totalPaginas = Math.ceil(todasLasTareas.length / filasPorPagina);
+    if (paginaActual < totalPaginas) { paginaActual++; renderizarTabla(); }
 });
 
-// Inicializar
-renderizarTabla();
+// Iniciar la carga al abrir la página
+cargarDatos();
