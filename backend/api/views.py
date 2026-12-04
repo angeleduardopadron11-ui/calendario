@@ -1,6 +1,8 @@
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from .models import Propiedad
+import json
+from .models import TareaLimpieza
 
 # 1. Vista para OBTENER todas las propiedades (GET)
 def listar_propiedades(request):
@@ -49,3 +51,44 @@ def eliminar_propiedad(request, id):
             return JsonResponse({'status': 'not found', 'mensaje': 'El inmueble no existe'}, status=404)
             
     return JsonResponse({'status': 'error'}, status=400)
+
+
+def api_panel_jefe(request):
+    total = TareaLimpieza.objects.count()
+    pendientes = TareaLimpieza.objects.filter(estado='PENDIENTE').count()
+    completadas = TareaLimpieza.objects.filter(estado='COMPLETADA').count()
+
+    tareas = TareaLimpieza.objects.all().order_by('id')
+    lista_tareas = []
+    for t in tareas:
+        lista_tareas.append({
+            'id': t.id,
+            'propiedad': t.propiedad,
+            'fecha': t.fecha.strftime('%d %b'),
+            'operario': t.operario,
+            'estado': t.get_estado_display()
+        })
+
+    return JsonResponse({
+        'kpis': {
+            'total': total,
+            'pendientes': pendientes,
+            'completadas': completadas
+        },
+        'tareas': lista_tareas
+    })
+
+# 2. Vista para actualizar el checkbox (POST)
+@csrf_exempt
+def api_actualizar_tarea(request, tarea_id):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        nuevo_estado = data.get('estado') 
+        
+        try:
+            tarea = TareaLimpieza.objects.get(id=tarea_id)
+            tarea.estado = nuevo_estado
+            tarea.save()
+            return JsonResponse({'status': 'success'})
+        except TareaLimpieza.DoesNotExist:
+            return JsonResponse({'status': 'error', 'mensaje': 'No existe'}, status=404)
