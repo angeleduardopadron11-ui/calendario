@@ -192,7 +192,9 @@ header {
     z-index: 10;
 }
 
+
 .buscador-admin {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -216,6 +218,8 @@ header {
 }
 
 .buscador-admin input {
+    flex: 1;
+    min-width: 0;
     width: 100%;
     border: none;
     outline: none;
@@ -227,6 +231,97 @@ header {
 .buscador-admin input::placeholder {
     color: #A39A8E;
 }
+
+
+.buscador-admin:focus-within {
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 3px rgba(175, 141, 106, 0.12);
+}
+
+
+/* RESULTADOS DEL BUSCADOR */
+
+.resultados-busqueda-admin {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(41, 39, 35, 0.12);
+    z-index: 1000;
+    padding: 7px;
+}
+
+.resultados-busqueda-admin.resultados-visibles {
+    display: block;
+}
+
+.resultado-busqueda {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.resultado-busqueda:hover {
+    background: var(--bg-crema);
+}
+
+.informacion-resultado {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+}
+
+.informacion-resultado strong {
+    font-size: 0.85rem;
+    color: var(--texto-oscuro);
+}
+
+.informacion-resultado small {
+    font-size: 0.76rem;
+    color: var(--texto-secundario);
+}
+
+.informacion-resultado small:last-child {
+    color: #8A6848;
+    font-weight: 600;
+}
+
+.resultado-busqueda > i {
+    flex-shrink: 0;
+    color: var(--dorado);
+    font-size: 1rem;
+}
+
+.sin-resultados-busqueda,
+.aviso-resultados {
+    padding: 10px;
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--texto-secundario);
+    text-align: center;
+}
+
+.aviso-resultados {
+    margin-top: 5px;
+    border-top: 1px solid var(--borde);
+}
+
 
 
 /* =========================================
