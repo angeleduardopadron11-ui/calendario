@@ -1,3 +1,4 @@
+
 import { iniciarMenu } from "./menu.js";
 
 import {
@@ -8,31 +9,26 @@ import {
     eliminarLimpieza,
 } from "./limpiezasStorage.js";
 
+
+// =========================================
+// INICIAR MENÚ
+// =========================================
+
 iniciarMenu();
 
-// DATOS DE PRUEBA
+
+// =========================================
 // OBTENER LIMPIEZAS GUARDADAS
+// =========================================
+
 let limpiezas = obtenerLimpiezas();
 
-// DATOS INICIALES DE PRUEBA
-if (limpiezas.length === 0) {
 
-    limpiezas = [
-        {
-            codigo: "LIM-001",
-            inmueble: "Apartamento Barcelona 01",
-            fecha: "2026-12-10",
-            horaInicio: "11:00 AM",
-            horaFin: "2:00 PM",
-            observaciones: "Limpieza general del apartamento."
-        }
-    ];
 
-    guardarLimpiezas(limpiezas);
+// =========================================
+// CONTROL DE CÓDIGOS
+// =========================================
 
-}
-
-// Próximo código disponible
 let siguienteCodigo = limpiezas.reduce((mayor, limpieza) => {
 
     const numero = Number(limpieza.codigo.split("-")[1]);
@@ -41,8 +37,18 @@ let siguienteCodigo = limpiezas.reduce((mayor, limpieza) => {
 
 }, 0) + 1;
 
+
+// =========================================
+// ELEMENTOS HTML
+// =========================================
+
 // LISTADO
 const listaLimpiezas = document.querySelector("#lista-limpiezas");
+
+// PAGINACIÓN
+const botonAnterior = document.querySelector("#pagina-anterior");
+const botonSiguiente = document.querySelector("#pagina-siguiente");
+const indicadorPagina = document.querySelector("#indicador-pagina");
 
 // MODAL
 const modalLimpieza = document.querySelector("#modal-limpieza");
@@ -61,10 +67,25 @@ const campoInmueble = document.querySelector("#inmueble");
 const campoFecha = document.querySelector("#fecha-limpieza");
 const campoObservaciones = document.querySelector("#observaciones");
 
-// CONTROL DE EDICIÓN
+
+// =========================================
+// VARIABLES DE CONTROL
+// =========================================
+
+// Cantidad de tarjetas por página
+const LIMPIEZAS_POR_PAGINA = 4;
+
+// Página actual
+let paginaActual = 1;
+
+// Índice de la limpieza que estamos editando
 let indiceLimpiezaEditando = null;
 
+
+// =========================================
 // FORMATEAR FECHAS
+// =========================================
+
 function formatearFecha(fecha) {
 
     const [anio, mes, dia] = fecha.split("-");
@@ -73,16 +94,93 @@ function formatearFecha(fecha) {
 
 }
 
+
+// =========================================
+// ACTUALIZAR PAGINACIÓN
+// =========================================
+
+function actualizarPaginacion() {
+
+    const totalPaginas = Math.max(
+        1,
+        Math.ceil(limpiezas.length / LIMPIEZAS_POR_PAGINA)
+    );
+
+    // Evitar permanecer en una página inexistente
+    if (paginaActual > totalPaginas) {
+
+        paginaActual = totalPaginas;
+
+    }
+
+    // Actualizar indicador
+    indicadorPagina.textContent =
+        `${paginaActual} / ${totalPaginas}`;
+
+    // Habilitar o deshabilitar botones
+    botonAnterior.disabled = paginaActual === 1;
+
+    botonSiguiente.disabled = paginaActual === totalPaginas;
+
+}
+
+
+// =========================================
 // MOSTRAR LIMPIEZAS
+// =========================================
+
 function mostrarLimpiezas() {
 
+    // Limpiar tarjetas anteriores
     listaLimpiezas.innerHTML = "";
 
-    limpiezas.forEach((limpieza, indice) => {
+    // ESTADO VACÍO
+    if (limpiezas.length === 0) {
+
+        listaLimpiezas.innerHTML = `
+            <div class="estado-vacio">
+
+                <i class="bi bi-calendar2-check"></i>
+
+                <h3>No hay limpiezas programadas</h3>
+
+                <p>
+                    Cuando registres una nueva limpieza,
+                    aparecerá aquí.
+                </p>
+
+            </div>
+        `;
+
+        // Ocultar navegación
+        document.querySelector(".paginacion-limpiezas").style.display = "none";
+
+        // Reiniciar indicador
+        indicadorPagina.textContent = "0 / 0";
+
+        return;
+    }
+
+    // Mostrar navegación
+    document.querySelector(".paginacion-limpiezas").style.display = "flex";
+
+    // Actualizar paginación
+    actualizarPaginacion();
+
+    // Determinar tarjetas de la página actual
+    const inicio = (paginaActual - 1) * LIMPIEZAS_POR_PAGINA;
+    const fin = inicio + LIMPIEZAS_POR_PAGINA;
+
+    const limpiezasPagina = limpiezas.slice(inicio, fin);
+
+    // Crear tarjetas
+    limpiezasPagina.forEach((limpieza, posicion) => {
+
+        const indice = inicio + posicion;
 
         const tarjeta = document.createElement("article");
 
-        tarjeta.classList.add("card-limpieza");
+        tarjeta.classList.add("card-limpieza", "entrada-tarjeta");
 
         tarjeta.innerHTML = `
 
@@ -136,68 +234,106 @@ function mostrarLimpiezas() {
         listaLimpiezas.appendChild(tarjeta);
 
         // BOTÓN DETALLES
-        const botonDetalles = tarjeta.querySelector(".btn-detalles");
+        tarjeta.querySelector(".btn-detalles")
+            .addEventListener("click", () => {
 
-        botonDetalles.addEventListener("click", () => {
+                alert(
+                    `DETALLES DE LA LIMPIEZA\n\n` +
+                    `Código: ${limpieza.codigo}\n` +
+                    `Inmueble: ${limpieza.inmueble}\n` +
+                    `Fecha: ${formatearFecha(limpieza.fecha)}\n` +
+                    `Horario: ${limpieza.horaInicio} - ${limpieza.horaFin}\n` +
+                    `Observaciones: ${limpieza.observaciones || "Sin observaciones"}`
+                );
 
-            alert(
-                `DETALLES DE LA LIMPIEZA\n\n` +
-                `Código: ${limpieza.codigo}\n` +
-                `Inmueble: ${limpieza.inmueble}\n` +
-                `Fecha: ${formatearFecha(limpieza.fecha)}\n` +
-                `Horario: ${limpieza.horaInicio} - ${limpieza.horaFin}\n` +
-                `Observaciones: ${limpieza.observaciones || "Sin observaciones"}`
-            );
-
-        });
+            });
 
         // BOTÓN EDITAR
-        const botonEditar = tarjeta.querySelector(".btn-editar");
+        tarjeta.querySelector(".btn-editar")
+            .addEventListener("click", () => {
 
-        botonEditar.addEventListener("click", () => {
+                indiceLimpiezaEditando = indice;
 
-            indiceLimpiezaEditando = indice;
+                campoInmueble.value = limpieza.inmueble;
+                campoFecha.value = limpieza.fecha;
+                campoObservaciones.value = limpieza.observaciones || "";
 
-            // Cargar los datos actuales
-            campoInmueble.value = limpieza.inmueble;
-            campoFecha.value = limpieza.fecha;
-            campoObservaciones.value = limpieza.observaciones;
+                tituloModal.textContent = "Editar limpieza";
 
-            // Cambiar título
-            tituloModal.textContent = "Editar limpieza";
+                modalLimpieza.showModal();
 
-            // Abrir modal
-            modalLimpieza.showModal();
-
-        });
+            });
 
         // BOTÓN ELIMINAR
-        const botonEliminar = tarjeta.querySelector(".btn-eliminar");
+        tarjeta.querySelector(".btn-eliminar")
+            .addEventListener("click", () => {
 
-        botonEliminar.addEventListener("click", () => {
+                const confirmar = confirm(
+                    `¿Estás segura de que deseas eliminar la limpieza ${limpieza.codigo}?`
+                );
 
-            const confirmar = confirm(
-                `¿Estás segura de que deseas eliminar la limpieza ${limpieza.codigo}?`
-            );
+                if (!confirmar) {
+                    return;
+                }
 
-            if (!confirmar) {
-                return;
-            }
                 eliminarLimpieza(limpieza.codigo);
 
                 limpiezas = obtenerLimpiezas();
 
                 mostrarLimpiezas();
 
-            alert("La limpieza ha sido eliminada correctamente.");
+                alert("La limpieza ha sido eliminada correctamente.");
 
-        });
+            });
 
     });
 
 }
 
+
+
+// =========================================
+// BOTÓN PÁGINA ANTERIOR
+// =========================================
+
+botonAnterior.addEventListener("click", () => {
+
+    if (paginaActual > 1) {
+
+        paginaActual--;
+
+        mostrarLimpiezas();
+
+    }
+
+});
+
+
+// =========================================
+// BOTÓN PÁGINA SIGUIENTE
+// =========================================
+
+botonSiguiente.addEventListener("click", () => {
+
+    const totalPaginas = Math.ceil(
+        limpiezas.length / LIMPIEZAS_POR_PAGINA
+    );
+
+    if (paginaActual < totalPaginas) {
+
+        paginaActual++;
+
+        mostrarLimpiezas();
+
+    }
+
+});
+
+
+// =========================================
 // ABRIR MODAL PARA NUEVA LIMPIEZA
+// =========================================
+
 botonNuevaLimpieza.addEventListener("click", () => {
 
     indiceLimpiezaEditando = null;
@@ -210,7 +346,11 @@ botonNuevaLimpieza.addEventListener("click", () => {
 
 });
 
+
+// =========================================
 // CERRAR MODAL
+// =========================================
+
 botonCerrarModal.addEventListener("click", () => {
 
     modalLimpieza.close();
@@ -223,15 +363,20 @@ botonCancelarFormulario.addEventListener("click", () => {
 
 });
 
+
+// =========================================
 // GUARDAR O ACTUALIZAR LIMPIEZAS
+// =========================================
+
 formularioLimpieza.addEventListener("submit", (event) => {
 
     event.preventDefault();
 
-    // Obtener los datos
+    // Obtener datos
     const inmueble = campoInmueble.value;
     const fecha = campoFecha.value;
     const observaciones = campoObservaciones.value.trim();
+
 
     // Validar fecha
     if (!fecha) {
@@ -241,6 +386,7 @@ formularioLimpieza.addEventListener("submit", (event) => {
         return;
 
     }
+
 
     // Crear objeto de limpieza
     const limpiezaActualizada = {
@@ -257,26 +403,40 @@ formularioLimpieza.addEventListener("submit", (event) => {
 
     };
 
-        // COMPROBAR SI ESTAMOS EDITANDO O CREANDO
-        if (indiceLimpiezaEditando !== null) {
+
+    // =====================================
+    // COMPROBAR SI EDITAMOS O REGISTRAMOS
+    // =====================================
+
+    if (indiceLimpiezaEditando !== null) {
 
         // Actualizar limpieza existente
         actualizarLimpieza(limpiezaActualizada);
 
-    }       else {
+    } else {
 
-    // Guardar nueva limpieza
-    agregarLimpieza(limpiezaActualizada);
+        // Registrar nueva limpieza
+        agregarLimpieza(limpiezaActualizada);
 
-    siguienteCodigo++;
+        siguienteCodigo++;
 
-}
+        // Ir a la última página para mostrarla
+        limpiezas = obtenerLimpiezas();
 
-// Recuperar datos actualizados
-limpiezas = obtenerLimpiezas();
+        paginaActual = Math.ceil(
+            limpiezas.length / LIMPIEZAS_POR_PAGINA
+        );
+
+    }
+
+
+    // Recuperar datos actualizados
+    limpiezas = obtenerLimpiezas();
+
 
     // Actualizar tarjetas
     mostrarLimpiezas();
+
 
     // Restablecer edición
     indiceLimpiezaEditando = null;
@@ -291,5 +451,9 @@ limpiezas = obtenerLimpiezas();
 
 });
 
-// MOSTRAR CARGA INICIAL
+
+// =========================================
+// CARGA INICIAL
+// =========================================
+
 mostrarLimpiezas();

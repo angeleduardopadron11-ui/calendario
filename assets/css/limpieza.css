@@ -1,17 +1,10 @@
-
-/* =================================
-   ESTILOS GENERALES
-================================= */
-
 body {
     background-color: #FEFAF3;
     color: #292723;
     font-family: sans-serif;
 }
 
-/* =================================
-   ENCABEZADO Y MENÚ
-================================= */
+/* encabezado y menu */
 
 .header-top {
     display: flex;
@@ -47,13 +40,19 @@ body {
 }
 
 .encabezado-pagina h1 {
-    font-size: 1.8rem;
-    color: #292723;
-    margin-bottom: .5rem;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+    color: #C6A869;
 }
 
 .encabezado-pagina p {
-    color: #696259;
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #AF8D6A;
 }
 
 /* =================================
@@ -84,22 +83,71 @@ body {
     background-color: #806448;
 }
 
-/* =================================
-   LISTADO DE LIMPIEZAS
-================================= */
+
+/* listado de limpieza */
 
 .seccion-listado h2 {
     font-size: 1.3rem;
-    color: #292723;
+    color: #C6A869;
     margin-bottom: 1.2rem;
 }
 
 .lista-limpiezas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    width: 100%;
+    min-height: 250px;
+    align-content: start;
 }
 
+/* =========================================
+   ESTADO VACÍO
+========================================= */
+
+.estado-vacio {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 250px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background-color: #FFFFFF;
+    border: 1px dashed #D8C5AE;
+    border-radius: 12px;
+
+    padding: 2rem;
+}
+
+/* ICONO */
+
+.estado-vacio i {
+    font-size: 2.8rem;
+    color: #AF8D6A;
+    margin-bottom: 1rem;
+}
+
+/* TÍTULO */
+
+.estado-vacio h3 {
+    font-size: 1.1rem;
+    color: #292723;
+    margin-bottom: .5rem;
+}
+
+/* DESCRIPCIÓN */
+
+.estado-vacio p {
+    font-size: .9rem;
+    color: #81786D;
+    line-height: 1.5;
+    max-width: 300px;
+}
 /* =================================
    TARJETAS DE LIMPIEZA
 ================================= */
@@ -108,10 +156,11 @@ body {
     background-color: #FFFFFF;
     border: 1px solid #E5DED3;
     border-radius: 12px;
-    padding: 1.3rem;
+    padding: 1rem;
     box-shadow: 0 4px 12px rgba(41, 39, 35, 0.06);
     transition: transform .2s ease,
                 box-shadow .2s ease;
+    min-width: 0;
 }
 
 .card-limpieza:hover {
@@ -126,29 +175,29 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-bottom: 1rem;
+    margin-bottom: .8rem;
 }
 
 .limpieza-codigo {
     color: #806448;
-    font-size: .85rem;
+    font-size: .82rem;
     font-weight: bold;
 }
 
 /* Información */
 
 .limpieza-inmueble {
-    font-size: 1.1rem;
-    margin-bottom: 1rem;
+    font-size: 1rem;
+    margin-bottom: .8rem;
     color: #292723;
 }
 
 .limpieza-detalles {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     color: #696259;
-    font-size: .9rem;
+    font-size: .82rem;
 }
 
 .limpieza-detalles p {
@@ -163,20 +212,20 @@ body {
 
 .botones-limpieza {
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 1.3rem;
-    padding-top: 1rem;
+    gap: 6px;
+    margin-top: 1rem;
+    padding-top: .8rem;
     border-top: 1px solid #E5DED3;
 }
 
 .botones-limpieza button {
-    padding: 8px 12px;
+    padding: 7px 9px;
     border: none;
     border-radius: 6px;
     cursor: pointer;
-    font-size: .8rem;
+    font-size: .75rem;
 }
 
 /* Botón detalles */
@@ -204,6 +253,50 @@ body {
 .btn-editar:hover,
 .btn-eliminar:hover {
     filter: brightness(.95);
+}
+
+/* =================================
+   PAGINACIÓN DEL LIBRO
+================================= */
+
+.paginacion-limpiezas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.paginacion-limpiezas button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border: 1px solid #E5DED3;
+    border-radius: 7px;
+    background-color: #FFFFFF;
+    color: #806448;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.paginacion-limpiezas button:hover:not(:disabled) {
+    background-color: #F3E9DC;
+    border-color: #AF8D6A;
+}
+
+.paginacion-limpiezas button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+#indicador-pagina {
+    color: #806448;
+    font-size: .9rem;
+    font-weight: bold;
+    min-width: 45px;
+    text-align: center;
 }
 
 /* =================================
