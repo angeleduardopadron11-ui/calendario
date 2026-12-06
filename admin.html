@@ -33,11 +33,6 @@
 
         <aside class="sidebar" id="sidebar">
 
-            <!-- Logo -->
-            <div class="sidebar-logo">
-                <img class="logo" src="assets/img/logo.png" alt="Logo BDN Apartments">
-            </div>
-
             <nav class="nav" id="nav">
 
                 <!-- Botón cerrar menú -->
@@ -95,33 +90,39 @@
 
         <div class="contenido-dashboard">
 
-            <!-- BARRA SUPERIOR -->
             <header class="barra-superior">
 
-                <!-- Botón abrir menú -->
-                <button id="abrir" class="abrir-menu" type="button">
-                    <i class="bi bi-list"></i>
-                </button>
+    <!-- Botón abrir menú -->
+    <button id="abrir" class="abrir-menu" type="button">
+        <i class="bi bi-list"></i>
+    </button>
 
-                <div class="buscador-admin">
+    <!-- Buscador centrado -->
+    <div class="buscador-admin">
 
-    <i class="bi bi-search"></i>
+        <i class="bi bi-search"></i>
 
-    <input
-        type="search"
-        id="buscador-global-admin"
-        placeholder="Buscar limpieza..."
-        autocomplete="off"
-        aria-label="Buscar limpiezas"
+        <input
+            type="search"
+            id="buscador-global-admin"
+            placeholder="Buscar limpieza..."
+            autocomplete="off"
+            aria-label="Buscar limpiezas"
+        >
+
+        <div id="resultados-busqueda-admin"
+            class="resultados-busqueda-admin"></div>
+
+    </div>
+
+    <!-- Logo a la derecha -->
+    <img
+        class="logo-superior"
+        src="assets/img/logo.png"
+        alt="Logo BDN Apartments"
     >
 
-    <!-- Resultados del buscador -->
-    <div id="resultados-busqueda-admin" class="resultados-busqueda-admin"></div>
-
-</div>
-
-            </header>
-
+</header>
 
             <!-- =====================================
                  CONTENIDO PRINCIPAL

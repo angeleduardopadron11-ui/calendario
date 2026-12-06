@@ -24,7 +24,7 @@
 
 body {
     font-family: sans-serif;
-    background-color: var(--bg-crema);
+    background-color: #fff;
     color: var(--texto-oscuro);
     min-height: 100vh;
 }
@@ -1331,4 +1331,140 @@ header {
     font-weight: 600;
     color: #8A6848;
     white-space: nowrap;
+}
+
+
+/* =========================================
+   18. AJUSTE DE ESPACIOS Y TARJETAS
+========================================= */
+
+/* Subir ligeramente el contenido principal */
+.contenido-principal {
+    padding-top: 1rem;
+}
+
+/* Compactar la bienvenida */
+.bienvenida-admin {
+    margin-bottom: 1rem;
+}
+
+.bienvenida-admin h1 {
+    margin-bottom: 0.25rem;
+}
+
+.bienvenida-admin p {
+    line-height: 1.35;
+}
+
+/* Reducir separación y altura de las cuatro tarjetas */
+.resumen-admin {
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.tarjeta-resumen {
+    padding: 0.85rem;
+    gap: 0.8rem;
+}
+
+/* Iconos ligeramente más pequeños */
+.icono-resumen {
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+}
+
+/* Texto de las tarjetas */
+.tarjeta-resumen h3 {
+    font-size: 0.85rem;
+    margin-bottom: 0.2rem;
+}
+
+.numero-resumen {
+    font-size: 1.35rem;
+    margin-bottom: 0.1rem;
+}
+
+.tarjeta-resumen span {
+    font-size: 0.72rem;
+}
+
+/* Acercar un poco el calendario */
+.seccion-calendario {
+    padding: 1rem;
+}
+
+.encabezado-calendario {
+    margin-bottom: 0.8rem;
+}
+
+/* Mantener una buena distribución en móviles */
+@media (max-width: 760px) {
+    .contenido-principal {
+        padding-top: 1rem;
+    }
+
+    .resumen-admin {
+        gap: 0.7rem;
+    }
+
+    .tarjeta-resumen {
+        padding: 0.8rem;
+    }
+}
+
+
+
+
+/* =========================================
+   NUEVA DISTRIBUCIÓN DE LA BARRA SUPERIOR
+========================================= */
+
+.barra-superior {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 65px;
+    padding: 0.5rem 2rem;
+}
+
+/* Buscador centrado */
+.barra-superior .buscador-admin {
+    width: 100%;
+    max-width: 500px;
+    justify-self: center;
+}
+
+/* Logo a la derecha */
+.logo-superior {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    justify-self: end;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 760px) {
+    .barra-superior {
+        gap: 0.8rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .logo-superior {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (max-width: 480px) {
+    .barra-superior {
+        gap: 0.5rem;
+        padding: 0.5rem 0.7rem;
+    }
+
+    .logo-superior {
+        width: 32px;
+        height: 32px;
+    }
 }
