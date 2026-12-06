@@ -368,6 +368,12 @@ header {
     border-radius: 12px;
 }
 
+
+.footer-bdn {
+    flex-shrink: 0; text-align: center; color: #7A7A7A; font-size: 0.75rem;
+    padding: 10px; background: transparent; border-top: 1px solid rgba(198, 168, 105, 0.2);
+}
+
 /* =========================================
    TARJETA DE PRÓXIMAS LIMPIEZAS
 ========================================= */

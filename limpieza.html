@@ -23,41 +23,33 @@
     <!-- ENCABEZADO -->
     <header class="header-top">
 
+        
+        <button id="abrir" class="abrir-menu">
+            <i class="bi bi-list"></i>
+        </button>
+        
         <img
             class="logo"
             src="assets/img/logo.png"
             alt="BDN Apartments"
         >
 
-        <button id="abrir" class="abrir-menu">
-            <i class="bi bi-list"></i>
-        </button>
+        
 
     </header>
 
 
     <!-- MENÚ DE NAVEGACIÓN -->
-    <nav class="nav" id="nav">
-
-        <button class="cerrar-menu" id="cerrar">
-            <i class="bi bi-x-lg"></i>
-        </button>
-
-        <ul class="nav-list">
-
-            <li><a href="#">Perfil</a></li>
-
-            <li><a href="admin.html">Calendario</a></li>
-
-            <li><a href="inmueble.html">Inmuebles</a></li>
-
-            <li><a href="limpiezas.html">Limpiezas</a></li>
-
-            <li><a href="login.html">Cerrar sesión</a></li>
-
-        </ul>
-
-    </nav>
+   <nav class="nav" id="nav">
+            <button class="cerrar-menu" id="cerrar"><i class="bi bi-x-circle-fill"></i></button>
+            <ul class="nav-list">
+                <!-- Aquí agregamos los iconos de Bootstrap -->
+                <li><a href="perfil.html"><i class="bi bi-person"></i> Perfil</a></li>
+                <li><a href="admin.html"><i class="bi bi-calendar3"></i> Panel Admin</a></li>
+                <li><a href="inmueble.html"><i class="bi bi-building"></i> Inmuebles</a></li>
+                <li><a href="rol.html"><i class="bi bi-box-arrow-right"></i> Cerrar Sesión</a></li>
+            </ul>
+        </nav>
 
 
     <!-- CONTENIDO PRINCIPAL -->
@@ -222,6 +214,8 @@
 
     <!-- JAVASCRIPT -->
     <script type="module" src="assets/js/limpieza.js"></script>
-
+    <footer class="footer-bdn">
+        <p>&copy; 2026 BDNAPARTMENTS. CR | AP Todos los derechos reservados.</p>
+    </footer>
 </body>
 </html>
