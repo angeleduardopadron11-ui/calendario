@@ -19,6 +19,11 @@ export function guardarLimpiezas(limpiezas) {
         JSON.stringify(limpiezas)
     );
 
+    // Avisar que las limpiezas fueron actualizadas
+    window.dispatchEvent(
+        new Event("limpiezasActualizadas")
+    );
+
 }
 
 // AGREGAR UNA LIMPIEZA

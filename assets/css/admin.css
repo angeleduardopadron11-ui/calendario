@@ -1112,3 +1112,122 @@ header {
     }
 
 }
+
+
+
+
+
+/* =========================================
+   REGISTROS DE PRÓXIMAS LIMPIEZAS
+========================================= */
+
+#lista-proximas-limpiezas {
+    display: flex;
+    flex-direction: column;
+    min-height: 250px;
+}
+
+.limpieza-proxima {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    min-height: 70px;
+    padding: 10px 5px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.limpieza-proxima:last-child {
+    border-bottom: none;
+}
+
+.limpieza-inmueble {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--texto-oscuro);
+}
+
+.limpieza-fecha-horario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.78rem;
+    color: var(--texto-secundario);
+}
+
+.limpieza-fecha-horario span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.limpieza-fecha-horario i {
+    color: var(--dorado);
+}
+
+/* =========================================
+   PAGINACIÓN DE PRÓXIMAS LIMPIEZAS
+========================================= */
+
+.paginacion-proximas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--borde);
+}
+
+.paginacion-proximas button {
+    padding: 7px 10px;
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    background-color: var(--blanco);
+    color: var(--texto-secundario);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.paginacion-proximas button:hover:not(:disabled) {
+    background-color: var(--fondo-suave);
+    border-color: var(--dorado);
+    color: var(--dorado-hover);
+}
+
+.paginacion-proximas button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.numero-pagina-proximas {
+    font-size: 0.78rem;
+    color: var(--texto-secundario);
+    font-weight: 600;
+}
+
+
+/* DÍA ENCONTRADO POR EL BUSCADOR */
+.dia-encontrado {
+    position: relative !important;
+    background-color: #F5EBDD !important;
+    border: 2px solid #AF8D6A !important;
+    border-radius: 10px !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(175, 141, 106, 0.20) !important;
+    z-index: 2;
+}
+
+/* Indicador visual del día encontrado */
+.dia-encontrado::after {
+    content: "Encontrado";
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    font-weight: 600;
+    color: #8A6848;
+    white-space: nowrap;
+}

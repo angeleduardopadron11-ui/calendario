@@ -217,6 +217,7 @@ function generarCalendario(){
 casilla.appendChild(numeroDia);
 
         // Identificamos el día actual
+                // Identificamos el día actual
         if(
             dia === hoy.getDate() &&
             mes === hoy.getMonth() &&
@@ -226,6 +227,14 @@ casilla.appendChild(numeroDia);
             casilla.classList.add("dia-hoy");
 
         }
+
+        // Destacar la fecha encontrada mediante el buscador
+        if (fechaClave(new Date(año, mes, dia)) === fechaDestacada) {
+
+            casilla.classList.add("dia-encontrado");
+
+        }
+
         mostrarEventos(casilla, new Date(año, mes, dia));
         calendario.appendChild(casilla);
 
@@ -310,6 +319,9 @@ const vistaSemanal = document.querySelector("#vista-semanal");
 
 // VISTA ACTUAL
 let tipoVista = "mensual";
+
+// Fecha destacada al utilizar el buscador
+let fechaDestacada = null;
 // OBTENER LOS DÍAS DE LA SEMANA
 
 function obtenerInicioSemana(fecha){
@@ -376,6 +388,7 @@ function generarVistaSemanal(){
         casilla.appendChild(encabezado);
 
         // Identificamos el día actual
+                // Identificar el día actual
         if(
             fecha.getDate() === hoy.getDate() &&
             fecha.getMonth() === hoy.getMonth() &&
@@ -383,6 +396,13 @@ function generarVistaSemanal(){
         ){
 
             casilla.classList.add("dia-hoy");
+
+        }
+
+        // Destacar la fecha encontrada mediante el buscador
+        if (fechaClave(fecha) === fechaDestacada) {
+
+            casilla.classList.add("dia-encontrado");
 
         }
 
@@ -435,6 +455,33 @@ function cambiarVista(vista){
 
     }
 
+}
+
+// NAVEGAR DIRECTAMENTE A UNA LIMPIEZA
+export function irAFecha(fecha) {
+
+    if (!fecha) return;
+
+    const [año, mes, dia] = fecha.split("-").map(Number);
+
+    // Validar la fecha
+    const fechaDestino = new Date(año, mes - 1, dia);
+
+    if (
+        Number.isNaN(fechaDestino.getTime()) ||
+        fechaClave(fechaDestino) !== fecha
+    ) {
+        return;
+    }
+
+    // Cambiar la fecha seleccionada
+    fechaSeleccionada = fechaDestino;
+
+    // Destacar el día encontrado
+    fechaDestacada = fecha;
+
+    // Mostrar la vista mensual
+    cambiarVista("mensual");
 }
 
 //* EVENTOS DE LOS BOTONES DE VISTA *

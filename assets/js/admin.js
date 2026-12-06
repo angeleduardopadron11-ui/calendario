@@ -1,5 +1,5 @@
 
-// Importar módulos
+ // Importar módulos
 import { iniciarMenu } from "./menu.js";
 import { iniciarModales } from "./modales.js";
 
@@ -10,8 +10,11 @@ import {
 
 import { iniciarPDF } from "./pdf.js";
 
-// Nuevo módulo de tarjetas
+// Módulo de tarjetas
 import { iniciarTarjetasAdmin } from "./tarjetasAdmin.js";
+
+// Módulo del buscador
+import { iniciarBuscadorAdmin } from "./buscadorAdmin.js";
 
 
 // Iniciar menú
@@ -31,3 +34,6 @@ iniciarPDF(obtenerDatosReporte);
 
 // Iniciar tarjetas del panel administrativo
 iniciarTarjetasAdmin();
+
+// Iniciar buscador de limpiezas
+iniciarBuscadorAdmin();
