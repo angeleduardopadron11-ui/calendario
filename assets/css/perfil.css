@@ -1,7 +1,7 @@
 
-/* =================================
-   ESTILOS GENERALES
-================================= */
+/* =========================================
+   1. ESTILOS GENERALES
+========================================= */
 
 * {
     margin: 0;
@@ -10,235 +10,198 @@
 }
 
 body {
-    background-color: #FEFAF3;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(196, 164, 132, 0.12), transparent 28%),
+        radial-gradient(circle at 90% 85%, rgba(175, 141, 106, 0.10), transparent 30%),
+        #FEFAF3;
     color: #292723;
     font-family: Arial, sans-serif;
 }
 
-/* =================================
-   CONTENEDOR PRINCIPAL
-================================= */
+/* =========================================
+   2. CONTENEDOR PRINCIPAL
+========================================= */
 
 .contenedor-perfil {
     width: 90%;
-    max-width: 850px;
-    margin: 40px auto;
+    max-width: 900px;
+    margin: 35px auto;
 }
 
-/* =================================
-   ENCABEZADO
-================================= */
+/* =========================================
+   3. ENCABEZADO
+========================================= */
 
 .encabezado {
     margin-bottom: 25px;
 }
 
 .volver {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: #806448;
     text-decoration: none;
     font-size: 14px;
-    margin-bottom: 20px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    transition: 0.3s;
 }
 
 .volver:hover {
     color: #AF8D6A;
+    transform: translateX(-4px);
 }
 
 .encabezado h1 {
-    font-size: 28px;
+    font-size: 30px;
     margin-bottom: 8px;
+    color: #C6A869;
 }
 
 .encabezado p {
-    color: #77716A;
+    color: #C6A869;
     font-size: 14px;
 }
 
-/* =================================
-   TARJETA DEL PERFIL
-================================= */
+/* =========================================
+   4. TARJETA DEL PERFIL
+========================================= */
 
 .tarjeta-perfil {
-    background-color: #FFFFFF;
-    padding: 35px;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(41, 39, 35, 0.08);
+    background: #FFFFFF;
+    padding: 35px 40px;
+    border: 1px solid #EEE6DD;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(41, 39, 35, 0.07);
 }
 
-/* =================================
-   FOTO DE PERFIL
-================================= */
+/* =========================================
+   5. FOTO DE PERFIL
+========================================= */
 
 .foto-perfil {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 35px;
+    padding-bottom: 28px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #F0EAE2;
 }
 
 .avatar {
-    width: 100px;
-    height: 100px;
-    background-color: #F1E8DD;
+    width: 115px;
+    height: 115px;
+    background: linear-gradient(145deg, #F5EDE3, #EADCCB);
+    border: 5px solid #FFFFFF;
     border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(41, 39, 35, 0.12);
     display: flex;
     justify-content: center;
     align-items: center;
     color: #AF8D6A;
-    font-size: 45px;
-    margin-bottom: 10px;
+    font-size: 50px;
+    overflow: hidden;
+    margin-bottom: 13px;
 }
 
-.foto-perfil p {
-    font-size: 12px;
-    color: #888078;
-}
-
-/* =================================
-   INFORMACIÓN DEL PERFIL
-================================= */
-
-.informacion-perfil,
-.seguridad-perfil {
-    margin-bottom: 30px;
-}
-
-.informacion-perfil h2,
-.seguridad-perfil h2 {
-    font-size: 18px;
-    color: #806448;
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #EEE6DD;
-}
-
-/* =================================
-   CAMPOS
-================================= */
-
-.campo {
-    margin-bottom: 18px;
-}
-
-.campo label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 8px;
-    color: #514B44;
-}
-
-.campo input {
+.avatar img {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #E5DDD3;
-    border-radius: 8px;
-    background-color: #FEFAF3;
-    color: #514B44;
-    font-size: 14px;
-    outline: none;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
 }
-
-.campo input:read-only {
-    cursor: default;
-}
-
-/* =================================
-   BOTONES
-================================= */
-
-.acciones-perfil {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 30px;
-}
-
-.acciones-perfil button {
-    padding: 12px 18px;
-    border: none;
-    border-radius: 8px;
-    font-size: 13px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn-editar {
-    background-color: #AF8D6A;
-    color: #FFFFFF;
-}
-
-.btn-editar:hover {
-    background-color: #967453;
-}
-
-.btn-contrasena {
-    background-color: #F1E8DD;
-    color: #806448;
-}
-
-.btn-contrasena:hover {
-    background-color: #E8D9C8;
-}
-
-/* =================================
-   DISEÑO RESPONSIVE
-================================= */
-
-@media (max-width: 600px) {
-
-    .contenedor-perfil {
-        width: 92%;
-        margin: 25px auto;
-    }
-
-    .tarjeta-perfil {
-        padding: 22px;
-    }
-
-    .encabezado h1 {
-        font-size: 24px;
-    }
-
-    .acciones-perfil {
-        flex-direction: column;
-    }
-
-    .acciones-perfil button {
-        width: 100%;
-    }
-
-}
-
-
-/* =================================
-   BOTÓN PARA SELECCIONAR FOTO
-================================= */
 
 .btn-foto {
-    display: inline-block;
-    padding: 9px 15px;
-    background-color: #F1E8DD;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 17px;
+    background: #F1E8DD;
     color: #806448;
-    border-radius: 8px;
+    border-radius: 9px;
     font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
     transition: 0.3s;
 }
 
 .btn-foto:hover {
-    background-color: #E8D9C8;
+    background: #E8D9C8;
+    transform: translateY(-2px);
 }
 
-/* =================================
-   CAMPOS EDITABLES
-================================= */
+.foto-perfil p {
+    font-size: 12px;
+    color: #999087;
+    margin-top: 10px;
+}
+
+/* =========================================
+   6. INFORMACIÓN PERSONAL
+========================================= */
+
+.informacion-perfil {
+    margin-bottom: 25px;
+}
+
+.informacion-perfil h2 {
+    font-size: 19px;
+    color: #806448;
+    margin-bottom: 23px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #EEE6DD;
+}
+
+/* =========================================
+   7. DISTRIBUCIÓN DE CAMPOS
+========================================= */
+
+.informacion-perfil {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 0;
+}
+
+.informacion-perfil h2 {
+    grid-column: 1 / -1;
+}
+
+.campo {
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.campo label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #514B44;
+}
+
+.campo input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #E5DDD3;
+    border-radius: 9px;
+    background: #FEFAF3;
+    color: #514B44;
+    font-size: 13px;
+    outline: none;
+    transition: 0.3s;
+}
 
 .campo input:not([readonly]) {
-    background-color: #FFFFFF;
+    background: #FFFFFF;
     cursor: text;
-    transition: 0.3s;
+}
+
+.campo input:not([readonly]):hover {
+    border-color: #C4A484;
 }
 
 .campo input:not([readonly]):focus {
@@ -246,25 +209,82 @@ body {
     box-shadow: 0 0 0 3px rgba(175, 141, 106, 0.12);
 }
 
-/* =================================
-   CAMPO DE ROL
-================================= */
-
 .campo input[readonly] {
-    background-color: #F1E8DD;
+    background: #F3ECE3;
     color: #806448;
+    font-weight: 600;
     cursor: default;
 }
 
-/* =================================
-   BOTÓN GUARDAR
-================================= */
+.campo label i {
+    color: #AF8D6A;
+    margin-right: 6px;
+    font-size: 14px;
+}
+
+/* =========================================
+   8. ACCIONES
+========================================= */
+
+.acciones-perfil {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    padding-top: 25px;
+    border-top: 1px solid #F0EAE2;
+}
+
+.acciones-perfil button {
+    min-width: 190px;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
 .btn-guardar {
-    background-color: #AF8D6A;
+    background: #AF8D6A;
     color: #FFFFFF;
+    box-shadow: 0 4px 10px rgba(175, 141, 106, 0.18);
 }
 
 .btn-guardar:hover {
-    background-color: #967453;
+    background: #967453;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(175, 141, 106, 0.25);
+}
+
+.btn-guardar:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   9. RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .contenedor-perfil {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .tarjeta-perfil {
+        padding: 25px 20px;
+    }
+
+    .informacion-perfil {
+        grid-template-columns: 1fr;
+    }
+
+    .encabezado h1 {
+        font-size: 25px;
+    }
+
+    .acciones-perfil button {
+        width: 100%;
+    }
 }
