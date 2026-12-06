@@ -1,130 +1,379 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>panel del administrador</title>
+
+    <title>Panel del administrador | BDN Apartments</title>
+
+    <!-- Iconos -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <!-- Estilos -->
     <link rel="stylesheet" href="assets/css/inmueble.css">
     <link rel="stylesheet" href="assets/css/admin.css">
+
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/img/logo.png">
+
+    <!-- Librería PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.3/html2pdf.bundle.min.js"></script>
+
 </head>
+
 <body>
-    <!-- menu hamburguesa -->
-    <header>
-        <!-- logo -->
-        <img class="logo" src="assets/img/logo.png" alt="logo">
-        <!-- boton de abrir -->
-        <button  id="abrir" class="abrir-menu"><i class="bi bi-list"></i></button>
-        
-        <nav class="nav" id="nav">
-            <!-- boton de cerrar -->
-            <button class="cerrar-menu" id="cerrar"><i class="bi bi-x-circle-fill"></i></button>
-            <!-- enlaces -->
-            <ul class="nav-list">
-                <li><a href="perfil.html">perfil</a></li>
-                <li><a href="inmueble.html">inmuebles</a></li>
-                <li><a href="#calendario">Calendario</a></li>
-                <li><a href="limpieza.html">Limpieza</a></li>
-                <li><a href="login.html">cerrar sesión</a></li>
-            </ul>
-        </nav>
-    </header>
-    <!-- calendario -->
-<main class="contenido-principal">
 
-    <section class="seccion-calendario">
+    <!-- ESTRUCTURA GENERAL DEL PANEL -->
+    <div class="panel-administrador">
 
-        <div class="encabezado-calendario">
-            <h1>Calendario</h1>
-            <p>Control de reservas y servicios de limpieza</p>
+        <!-- =====================================
+             MENÚ LATERAL
+        ====================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Logo -->
+            <div class="sidebar-logo">
+                <img class="logo" src="assets/img/logo.png" alt="Logo BDN Apartments">
+            </div>
+
+            <nav class="nav" id="nav">
+
+                <!-- Botón cerrar menú -->
+                <button class="cerrar-menu" id="cerrar" type="button">
+                    <i class="bi bi-x-circle-fill"></i>
+                </button>
+
+                <!-- Enlaces -->
+                <ul class="nav-list">
+
+                    <li>
+                        <a href="perfil.html">
+                            <i class="bi bi-person"></i>
+                            <span>Perfil</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="inmueble.html">
+                            <i class="bi bi-building"></i>
+                            <span>Inmuebles</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#calendario">
+                            <i class="bi bi-calendar"></i>
+                            <span>Calendario</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="limpieza.html">
+                            <i class="bi bi-brush"></i>
+                            <span>Limpieza</span>
+                        </a>
+                    </li>
+
+                </ul>
+                    <!-- Cerrar sesión -->
+            <div class="sidebar-cierre">
+                <a href="rol.html">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Cerrar sesión</span>
+                </a>
+            </div>
+            </nav>
+
+        </aside>
+
+
+        <!-- =====================================
+             CONTENIDO DEL DASHBOARD
+        ====================================== -->
+
+        <div class="contenido-dashboard">
+
+            <!-- BARRA SUPERIOR -->
+            <header class="barra-superior">
+
+                <!-- Botón abrir menú -->
+                <button id="abrir" class="abrir-menu" type="button">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <!-- Buscador -->
+                <div class="buscador-admin">
+                    <i class="bi bi-search"></i>
+                    <input type="search" placeholder="Buscar...">
+                </div>
+
+            </header>
+
+
+            <!-- =====================================
+                 CONTENIDO PRINCIPAL
+            ====================================== -->
+
+            <main class="contenido-principal">
+
+                <!-- BIENVENIDA -->
+                <section class="bienvenida-admin">
+
+                    <h1>Bienvenida al panel administrativo</h1>
+
+                    <p>
+                        Gestiona los inmuebles y organiza los servicios
+                        de limpieza de BDN Apartments.
+                    </p>
+
+                </section>
+
+
+                <!-- =====================================
+                     TARJETAS DE RESUMEN
+                ====================================== -->
+
+                <section class="resumen-admin">
+
+                    <!-- TARJETA 1: INMUEBLES -->
+                    <article class="tarjeta-resumen">
+
+                        <div class="icono-resumen">
+                            <i class="bi bi-buildings"></i>
+                        </div>
+
+                        <div>
+                            <h3>Inmuebles registrados</h3>
+                            <p class="numero-resumen">0</p>
+                            <span>Total de inmuebles</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- TARJETA 2: LIMPIEZAS -->
+                    <article class="tarjeta-resumen">
+
+                        <div class="icono-resumen">
+                            <i class="bi bi-brush"></i>
+                        </div>
+
+                        <div>
+                            <h3>Servicios de limpieza</h3>
+                            <p class="numero-resumen">0</p>
+                            <span>Limpiezas registradas</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- TARJETA 3: LIMPIEZAS DE HOY -->
+                    <article class="tarjeta-resumen">
+
+                        <div class="icono-resumen">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+
+                        <div>
+                            <h3>Limpiezas de hoy</h3>
+                            <p class="numero-resumen">0</p>
+                            <span>Servicios programados</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- TARJETA 4: PERSONAL -->
+                    <article class="tarjeta-resumen">
+
+                        <div class="icono-resumen">
+                            <i class="bi bi-people"></i>
+                        </div>
+
+                        <div>
+                            <h3>Personal registrado</h3>
+                            <p class="numero-resumen">--</p>
+                            <span>Equipo de limpieza</span>
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                
+<!-- =====================================
+     CALENDARIO Y PRÓXIMAS LIMPIEZAS
+====================================== -->
+
+<section class="seccion-calendario">
+
+    <!-- ENCABEZADO -->
+    <div class="encabezado-calendario">
+
+        <div>
+            <h2>Calendario de limpieza</h2>
+            <p>Consulta y organiza los servicios de limpieza.</p>
         </div>
 
-        <!-- Controles del calendario -->
-        <div class="controles-calendario">
-
-            <div class="navegacion-fechas">
-                <button id="anterior">Anterior</button>
-
-                <h2 id="fecha-actual">Noviembre 2026</h2>
-
-                <button id="siguiente">Siguiente</button>
-            </div>
-
-            <button id="hoy">Hoy</button>
-
-            <!-- Selección de vista -->
-            <div class="selector-vista">
-                <button id="vista-mensual" class="vista-activa">
-                    Mensual
-                </button>
-
-                <button id="vista-semanal">
-                    Semanal
-                </button>
-            </div>
-            <!-- Botón para exportar PDF -->
-            <button type="button" id="exportar-pdf">
+        <button type="button" id="exportar-pdf">
             <i class="bi bi-filetype-pdf"></i>
             Exportar PDF
+        </button>
+
+    </div>
+
+    <!-- DISTRIBUCIÓN DE DOS COLUMNAS -->
+    <div class="panel-calendario">
+
+        <!-- COLUMNA IZQUIERDA: CALENDARIO -->
+        <div class="calendario-principal">
+
+            <div class="controles-calendario">
+
+                <div class="navegacion-fechas">
+
+                    <button id="anterior" type="button">
+                        Anterior
+                    </button>
+
+                    <h2 id="fecha-actual">
+                        Noviembre 2026
+                    </h2>
+
+                    <button id="siguiente" type="button">
+                        Siguiente
+                    </button>
+
+                </div>
+
+                <button id="hoy" type="button">
+                    Hoy
+                </button>
+
+                <div class="selector-vista">
+
+                    <button id="vista-mensual"
+                        class="vista-activa" type="button">
+                        Mensual
+                    </button>
+
+                    <button id="vista-semanal" type="button">
+                        Semanal
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- CUADRÍCULA DEL CALENDARIO -->
+            <div id="calendario" class="calendario"></div>
+
+        </div>
+
+        <!-- COLUMNA DERECHA: PRÓXIMAS LIMPIEZAS -->
+        <aside class="tarjeta-proximas-limpiezas">
+
+            <div class="encabezado-proximas">
+
+                <div>
+                    <h2>Próximas limpiezas</h2>
+                    <p>Servicios programados</p>
+                </div>
+
+                <i class="bi bi-brush"></i>
+
+            </div>
+
+            <!-- AQUÍ APARECERÁN LAS LIMPIEZAS -->
+            <div id="lista-proximas-limpiezas">
+
+                <div class="sin-proximas-limpiezas">
+
+                    <i class="bi bi-calendar-check"></i>
+
+                    <h3>No hay limpiezas próximas</h3>
+
+                    <p>
+                        Aquí aparecerán las nuevas limpiezas
+                        que se agreguen al calendario.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+
+    <!-- =====================================
+         MODAL DE DETALLES DEL EVENTO
+    ====================================== -->
+
+    <dialog id="modal-evento" class="modal-evento">
+
+        <div class="modal-encabezado">
+
+            <h2 id="modal-titulo">
+                Detalles del evento
+            </h2>
+
+            <button type="button" id="cerrar-modal">
+                &times;
             </button>
+
         </div>
 
-        <div id="calendario" class="calendario">
+        <div class="modal-cuerpo">
+
+            <h3 id="modal-codigo"></h3>
+
+            <div id="modal-contenido"></div>
+
         </div>
 
-    </section>
+    </dialog>
 
-</main>
 
-<!-- Ventana modal de detalles de reservas y limpieza -->
-<dialog id="modal-evento" class="modal-evento">
+    <!-- =====================================
+         MODAL DE LISTA DE EVENTOS
+    ====================================== -->
 
-    <div class="modal-encabezado">
+    <dialog id="modal-lista-eventos" class="modal-evento">
 
-        <h2 id="modal-titulo">Detalles del evento</h2>
+        <div class="modal-encabezado">
 
-        <button type="button" id="cerrar-modal">
-            &times;
-        </button>
+            <h2>Eventos del día</h2>
 
-    </div>
+            <button type="button" id="cerrar-lista-eventos">
+                &times;
+            </button>
 
-    <div class="modal-cuerpo">
+        </div>
 
-        <h3 id="modal-codigo"></h3>
+        <div class="modal-cuerpo">
 
-        <div id="modal-contenido"></div>
+            <h3 id="fecha-lista-eventos"></h3>
 
-    </div>
+            <div id="contenido-lista-eventos"></div>
 
-</dialog>
+        </div>
 
-    <!-- ventana modal de las reservas y limpieza -->
-<dialog id="modal-lista-eventos" class="modal-evento">
+    </dialog>
 
-    <div class="modal-encabezado">
 
-        <h2>Eventos del día</h2>
-
-        <button type="button" id="cerrar-lista-eventos">
-            &times;
-        </button>
-
-    </div>
-
-    <div class="modal-cuerpo">
-
-        <h3 id="fecha-lista-eventos"></h3>
-
-        <div id="contenido-lista-eventos"></div>
-
-    </div>
-
-</dialog>
-
+    <!-- =====================================
+         JAVASCRIPT PRINCIPAL
+    ====================================== -->
 
     <script type="module" src="assets/js/admin.js"></script>
+
 </body>
+
 </html>

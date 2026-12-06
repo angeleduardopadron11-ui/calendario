@@ -1,281 +1,731 @@
-*{
+
+/* =========================================
+   1. ESTILOS GENERALES
+========================================= */
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: sans-serif;
 }
 
-header{
+:root {
+    --bg-crema: #FEFAF3;
+    --dorado: #AF8D6A;
+    --dorado-elegante: #C6A869;
+    --dorado-hover: #806448;
+    --texto-oscuro: #292723;
+    --texto-secundario: #696259;
+    --blanco: #FFFFFF;
+    --borde: #E5DED3;
+    --fondo-suave: #F3E9DC;
+    --sombra: 0 3px 12px rgba(41, 39, 35, 0.06);
+}
+
+body {
+    font-family: sans-serif;
+    background-color: var(--bg-crema);
+    color: var(--texto-oscuro);
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   2. MENÚ LATERAL
+   Se conservan sus estilos y funcionamiento
+========================================= */
+
+header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 1rem;
-    background-color: beige;
+    background-color: var(--bg-crema);
+    position: relative;
+    z-index: 1001;
 }
 
-.logo{
+.logo {
     max-width: 5rem;
+    height: auto;
 }
 
-.nav-list{
-    list-style: none;
-    display: flex;
-    gap: 1rem;
-}
-
-.nav-list li a {
-    text-decoration: none;
-    color: black;
-}
-
-.abrir-menu{
+.abrir-menu {
     background: transparent;
     border: none;
     font-size: 2rem;
     color: var(--dorado-elegante);
     cursor: pointer;
-    display: block; /* Siempre visible para abrirlo */
+    display: block;
 }
 
-.cerrar-menu{
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: auto;
+    width: 300px;
+    max-width: 85vw;
+    height: 100vh;
+    height: 100dvh;
+    background-color: var(--bg-crema);
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.4s ease, visibility 0.4s ease;
+    z-index: 1002;
+}
+
+.nav.nav-visible {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.cerrar-menu {
+    margin-left: auto;
+    margin-right: 0;
+    margin-bottom: 30px;
     background: transparent;
     border: none;
     font-size: 2rem;
-    color: var(--texto-oscuro);
+    color: var(--dorado-elegante);
     cursor: pointer;
     display: block;
-    margin-left: auto;
-    margin-bottom: 30px;
+    transition: transform 0.3s ease;
 }
 
-/* Menú lateral */
-.nav{
+.cerrar-menu:hover {
+    transform: scale(1.1);
+}
+
+.nav-list {
+    width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: 1rem;
-
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-
-    width: 280px;
-    max-width: 85%;
-    padding: 2rem;
-
-    background-color: beige;
-    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .5);
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(100%);
-
-    transition: transform .3s ease,
-                opacity .3s ease,
-                visibility .3s ease;
-
-    z-index: 1000;
-}
-
-/* Menú abierto */
-.nav-visible{
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
-}
-
-/* Lista de enlaces */
-.nav-list{
+    align-items: stretch;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
     list-style: none;
+}
+
+.nav-list li {
+    width: 100%;
+}
+
+.nav-list li a {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #5c5349;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.nav-list li a:hover {
+    background-color: rgba(198, 168, 105, 0.15);
+    color: var(--dorado-elegante);
+    padding-left: 30px;
+}
+
+.nav-list li a:focus-visible,
+.abrir-menu:focus-visible,
+.cerrar-menu:focus-visible {
+    outline: 2px solid var(--dorado-elegante);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   CERRAR SESIÓN DEL MENÚ LATERAL
+========================================= */
+
+.sidebar-cierre {
+    margin-top: auto;
+    padding: 20px;
+    border-top: 1px solid #EBE6DF;
+}
+
+.sidebar-cierre a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #7A7A7A;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.sidebar-cierre a i {
+    font-size: 1.2rem;
+}
+
+.sidebar-cierre a:hover {
+    color: #C6A869;
+}
+
+
+/* =========================================
+   3. BARRA SUPERIOR
+========================================= */
+
+.barra-superior {
+    width: 100%;
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.8rem 2rem;
+    background-color: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+    position: relative;
+    z-index: 10;
+}
+
+.buscador-admin {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    max-width: 500px;
+    padding: 11px 16px;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    color: var(--dorado);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.buscador-admin:focus-within {
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 3px rgba(175, 141, 106, 0.12);
+}
+
+.buscador-admin i {
+    font-size: 17px;
+}
+
+.buscador-admin input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--texto-oscuro);
+}
+
+.buscador-admin input::placeholder {
+    color: #A39A8E;
+}
+
+
+/* =========================================
+   4. CONTENIDO PRINCIPAL
+========================================= */
+
+.contenido-dashboard {
+    width: 100%;
+    min-width: 0;
+}
+
+.contenido-principal {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 1.8rem 2rem;
+}
+
+
+/* =========================================
+   5. BIENVENIDA
+========================================= */
+
+.bienvenida-admin {
+    margin-bottom: 1.5rem;
+}
+
+.bienvenida-admin h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+    color: #C6A869;
+}
+
+.bienvenida-admin p {
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #AF8D6A;
+}
+
+
+/* =========================================
+   6. TARJETAS DE RESUMEN
+========================================= */
+
+.resumen-admin {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 1.8rem;
+}
+
+.tarjeta-resumen {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.2rem;
+    background-color: var(--blanco);
+    border: 1px solid #EAE2D7;
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-resumen:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(41, 39, 35, 0.08);
+}
+
+.icono-resumen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background-color: var(--fondo-suave);
+    border-radius: 12px;
+    color: var(--dorado);
+    font-size: 1.4rem;
+}
+
+.tarjeta-resumen h3 {
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+
+.numero-resumen {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    margin-bottom: 0.2rem;
+}
+
+.tarjeta-resumen span {
+    font-size: 0.75rem;
+    color: #948A7D;
+}
+
+
+/* =========================================
+   7. SECCIÓN DEL CALENDARIO
+========================================= */
+
+.seccion-calendario {
+    width: 100%;
+    min-width: 0;
+    padding: 1.3rem;
+    background-color: var(--blanco);
+    border: 1px solid #EAE2D7;
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+}
+
+
+/* =========================================
+   DISTRIBUCIÓN: CALENDARIO Y PRÓXIMAS LIMPIEZAS
+========================================= */
+
+.panel-calendario {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    gap: 1.2rem;
+    align-items: start;
+    width: 100%;
+}
+
+.calendario-principal {
+    min-width: 0;
+    padding: 1rem;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+
+/* =========================================
+   TARJETA DE PRÓXIMAS LIMPIEZAS
+========================================= */
+
+.tarjeta-proximas-limpiezas {
+    min-width: 0;
+    padding: 1.2rem;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+}
+
+.encabezado-proximas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--borde);
+}
+
+.encabezado-proximas h2 {
+    font-size: 1.05rem;
+    color: var(--texto-oscuro);
+    margin-bottom: 5px;
+}
+
+.encabezado-proximas p {
+    font-size: 0.8rem;
+    color: var(--texto-secundario);
+}
+
+.encabezado-proximas > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background-color: var(--fondo-suave);
+    border-radius: 10px;
+    color: var(--dorado);
+    font-size: 1.3rem;
+}
+
+/* Mensaje cuando no hay limpiezas */
+.sin-proximas-limpiezas {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    justify-content: center;
+    gap: 10px;
+    min-height: 220px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    background-color: #FCFAF6;
+    border: 1px dashed var(--borde);
+    border-radius: 10px;
+}
+
+.sin-proximas-limpiezas > i {
+    font-size: 2.2rem;
+    color: var(--dorado);
+}
+
+.sin-proximas-limpiezas h3 {
+    font-size: 0.95rem;
+    color: var(--texto-oscuro);
+}
+
+.sin-proximas-limpiezas p {
+    max-width: 230px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--texto-secundario);
 }
 
 
-/*calendario*/
 
-/* CONTENIDO PRINCIPAL */
+/* =========================================
+   8. ENCABEZADO DEL CALENDARIO
+========================================= */
 
-.contenido-principal{
-    padding: 2rem;
-}
-
-/* ENCABEZADO DEL CALENDARIO */
-
-.encabezado-calendario{
-    margin-bottom: 2rem;
-}
-
-.encabezado-calendario h1{
-    font-size: 1.8rem;
-    color: #292723;
-    margin-bottom: .5rem;
-}
-
-.encabezado-calendario p{
-    color: #696259;
-}
-
-/* CONTROLES DEL CALENDARIO */
-
-.controles-calendario{
+.encabezado-calendario {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.2rem;
+    padding: 0;
+}
+
+.encabezado-calendario h2 {
+    font-size: 1.25rem;
+    color: var(--texto-oscuro);
+    margin-bottom: 0.3rem;
+}
+
+.encabezado-calendario p {
+    font-size: 0.85rem;
+    color: #948A7D;
+    line-height: 1.5;
 }
 
 
+/* =========================================
+   9. BOTÓN EXPORTAR PDF
+========================================= */
 
-/* NAVEGACIÓN DE FECHAS */
+#exportar-pdf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background-color: var(--dorado);
+    color: var(--blanco);
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
 
-.navegacion-fechas{
+#exportar-pdf i {
+    font-size: 17px;
+}
+
+#exportar-pdf:hover {
+    background-color: var(--dorado-hover);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   10. CONTROLES DEL CALENDARIO
+========================================= */
+
+.controles-calendario {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.navegacion-fechas {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navegacion-fechas h2 {
+    min-width: 140px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--texto-oscuro);
 }
 
 .navegacion-fechas button,
 #hoy,
-.selector-vista button{
-    padding: .6rem 1rem;
-    border: 1px solid #AF8D6A;
-    border-radius: 8px;
-    background-color: white;
-    color: #292723;
+.selector-vista button {
+    padding: 9px 13px;
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    background-color: var(--blanco);
+    color: #5c5349;
+    font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-/* SELECTOR DE VISTA */
+.navegacion-fechas button:hover,
+#hoy:hover,
+.selector-vista button:hover {
+    background-color: var(--fondo-suave);
+    border-color: var(--dorado);
+    color: var(--dorado-hover);
+}
 
-.selector-vista{
+.selector-vista {
     display: flex;
-    gap: .5rem;
+    gap: 6px;
+    padding: 4px;
+    margin-left: auto;
+    background-color: var(--fondo-suave);
+    border-radius: 10px;
 }
 
-.selector-vista .vista-activa{
-    background-color: #AF8D6A;
-    color: white;
+.selector-vista .vista-activa {
+    background-color: var(--dorado);
+    border-color: var(--dorado);
+    color: var(--blanco);
 }
 
-/* CUADRÍCULA DEL CALENDARIO */
+.selector-vista .vista-activa:hover {
+    background-color: var(--dorado-hover);
+    color: var(--blanco);
+}
 
-.calendario{
+
+/* =========================================
+   11. CUADRÍCULA DEL CALENDARIO
+========================================= */
+
+.calendario {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
-    background-color: white;
-    padding: 1rem;
-    border-radius: 12px;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    background-color: var(--blanco);
 }
 
-/* Nombres de los días */
+/* Días de la semana */
 
-.dia-semana{
+.dia-semana {
+    min-width: 0;
+    padding: 10px 3px;
     text-align: center;
-    font-weight: bold;
-    padding: 12px 5px;
-    color: #696259;
-    background-color: #FEFAF3;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--texto-secundario);
+    background-color: var(--bg-crema);
+    border-radius: 5px;
 }
 
-/* Casillas de fechas */
+/* Casillas de los días */
 
 .dia {
-    min-height: 120px;
-    padding: 8px;
-    border: 1px solid #E5DED3;
-    border-radius: 6px;
-    color: #292723;
-}
-
-/* Día actual */
-
-.dia-hoy{
-    background-color: #F3E9DC;
-    border: 2px solid #AF8D6A;
-}
-
-/* Espacios antes del primer día */
-
-.dia-vacio{
+    min-width: 0;
     min-height: 90px;
+    padding: 7px;
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    color: var(--texto-oscuro);
+    overflow-wrap: anywhere;
 }
 
-/* VISTA SEMANAL */
-
-.calendario.vista-semanal{
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    align-items: stretch;
+.dia:hover {
+    background-color: #FCFAF6;
 }
 
-.calendario.vista-semanal .dia{
-    min-height: 220px;
-    padding: 12px 8px;
+.dia-hoy {
+    background-color: var(--fondo-suave);
+    border: 2px solid var(--dorado);
 }
 
+.dia-vacio {
+    min-height: 90px;
+    background-color: #FAF9F6;
+    border: 1px solid transparent;
+}
 
 /* Número del día */
+
 .dia-numero {
-    font-weight: bold;
-    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
 }
 
 /* Contenedor de eventos */
+
 .dia-eventos {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
 }
 
-/* Estilo general */
+/* Eventos */
+
 .evento {
     display: flex;
     flex-direction: column;
     gap: 3px;
     padding: 5px;
     border-radius: 5px;
-    font-size: 11px;
+    font-size: 10px;
     overflow-wrap: anywhere;
 }
 
-/* Reservas */
+.evento strong {
+    font-size: 10px;
+}
+
+.evento small {
+    font-size: 9px;
+}
+
 .evento-reserva {
     background-color: #E7F0FA;
     color: #244D75;
 }
 
-/* Limpiezas */
 .evento-limpieza {
     background-color: #E8F4E9;
     color: #285D33;
 }
 
-/* Texto de los eventos */
-.evento strong {
+/* Botón ver más */
+
+.ver-mas-eventos {
+    border: none;
+    background: transparent;
+    color: var(--dorado);
     font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+    padding: 5px 2px;
 }
 
-.evento small {
-    font-size: 10px;
+.ver-mas-eventos:hover {
+    color: var(--dorado-hover);
+    text-decoration: underline;
 }
 
-/* ventana modal */
-/* Ventana modal */
+
+/* =========================================
+   12. VISTA SEMANAL
+========================================= */
+
+.calendario.vista-semanal {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+.calendario.vista-semanal .dia {
+    min-height: 145px;
+    padding: 8px;
+}
+
+
+/* =========================================
+   13. MODALES
+========================================= */
 
 .modal-evento {
     width: 90%;
     max-width: 500px;
+    max-height: 85vh;
     margin: auto;
     padding: 0;
     border: none;
     border-radius: 12px;
-    color: #292723;
+    color: var(--texto-oscuro);
+    background-color: var(--blanco);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
 }
 
 .modal-evento::backdrop {
@@ -286,15 +736,26 @@ header{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
     padding: 1.2rem;
-    background-color: beige;
+    background-color: var(--bg-crema);
+}
+
+.modal-encabezado h2 {
+    font-size: 1.1rem;
 }
 
 .modal-encabezado button {
     border: none;
     background: transparent;
+    color: var(--texto-secundario);
     font-size: 1.8rem;
     cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modal-encabezado button:hover {
+    color: var(--dorado);
 }
 
 .modal-cuerpo {
@@ -303,7 +764,7 @@ header{
 
 .modal-cuerpo h3 {
     margin-bottom: 1rem;
-    color: #AF8D6A;
+    color: var(--dorado);
 }
 
 .detalle-evento {
@@ -311,71 +772,21 @@ header{
     line-height: 1.5;
 }
 
-
-/* ventana modal para el "ver más" */
-/* Botón ver más */
-
-.ver-mas-eventos {
-    border: none;
-    background: transparent;
-    color: #AF8D6A;
-    font-size: 11px;
-    font-weight: bold;
-    cursor: pointer;
-    text-align: left;
-    padding: 5px 2px;
-}
-
-.ver-mas-eventos:hover {
-    color: #806448;
-    text-decoration: underline;
-}
-
-/* Eventos dentro de la segunda ventana */
-
 .evento-lista {
     margin-bottom: 10px;
     padding: 12px;
+    border-radius: 8px;
 }
 
 .evento-lista:hover {
     filter: brightness(0.96);
 }
 
-/* Botón exportar PDF */
 
-#exportar-pdf {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+/* =========================================
+   14. ACCIONES DE RESERVA
+========================================= */
 
-    background-color: #AF8D6A;
-    color: #FFFFFF;
-
-    border: none;
-    border-radius: 8px;
-
-    padding: 9px 14px;
-
-    font-size: 14px;
-    font-weight: 500;
-
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-#exportar-pdf i {
-    font-size: 17px;
-}
-
-#exportar-pdf:hover {
-    background-color: #806448;
-}
-
-/* botones de editar o cancelar reserva */
-
-/* Contenedor de botones de acciones */
 .acciones-reserva {
     display: flex;
     justify-content: flex-end;
@@ -384,37 +795,30 @@ header{
     margin-top: 25px;
 }
 
-/* Estilo general de los botones */
 .acciones-reserva button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-
     padding: 10px 16px;
     border: none;
     border-radius: 8px;
-
     font-size: 14px;
     font-weight: 500;
-
     cursor: pointer;
-    transition: background-color 0.3s ease,
-                transform 0.2s ease;
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-/* Botón editar reserva */
 #editar-reserva {
-    background-color: #AF8D6A;
-    color: white;
+    background-color: var(--dorado);
+    color: var(--blanco);
 }
 
 #editar-reserva:hover {
-    background-color: #806448;
+    background-color: var(--dorado-hover);
     transform: translateY(-2px);
 }
 
-/* Botón cancelar reserva */
 #cancelar-reserva {
     background-color: #F8E5E3;
     color: #A33D35;
@@ -425,22 +829,286 @@ header{
     transform: translateY(-2px);
 }
 
-/* Tamaño de los iconos */
 .acciones-reserva i {
     font-size: 16px;
 }
 
-/* Botón cerrar del modal */
-.modal-encabezado button {
-    color: #696259;
-    transition: color 0.2s ease;
-}
-
-.modal-encabezado button:hover {
-    color: #AF8D6A;
-}
-
-/* Ocultar botones cuando el evento no sea una reserva */
 .acciones-reserva[hidden] {
     display: none !important;
+}
+
+
+/* =========================================
+   15. TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .resumen-admin {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contenido-principal {
+        padding: 1.5rem;
+    }
+
+}
+
+
+/* =========================================
+   16. MÓVILES
+========================================= */
+
+@media (max-width: 760px) {
+
+    .barra-superior {
+        gap: 0.8rem;
+        padding: 0.8rem 1rem;
+    }
+
+    .buscador-admin {
+        max-width: none;
+    }
+
+    .contenido-principal {
+        padding: 1.2rem;
+    }
+
+    .bienvenida-admin h1 {
+        font-size: 1.4rem;
+    }
+
+    .seccion-calendario {
+        padding: 1rem;
+    }
+
+    .controles-calendario {
+        justify-content: flex-start;
+    }
+
+    .selector-vista {
+        margin-left: 0;
+    }
+
+    .calendario {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 2px;
+        padding: 4px;
+    }
+
+    .dia-semana {
+        min-width: 0;
+        padding: 7px 0;
+        font-size: 0.65rem;
+        overflow: hidden;
+    }
+
+    .dia {
+        min-width: 0;
+        min-height: 75px;
+        padding: 3px;
+        overflow: hidden;
+    }
+
+    .dia-vacio {
+        min-height: 75px;
+    }
+
+    .dia-numero {
+        font-size: 0.7rem;
+        margin-bottom: 4px;
+    }
+
+    .evento {
+        padding: 3px;
+        font-size: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .evento strong {
+        font-size: 8px;
+    }
+
+    .evento small {
+        font-size: 7px;
+    }
+
+    .calendario.vista-semanal .dia {
+        min-height: 100px;
+    }
+
+}
+
+
+/* =========================================
+   17. TELÉFONOS PEQUEÑOS
+========================================= */
+
+@media (max-width: 480px) {
+
+    .barra-superior {
+        gap: 0.6rem;
+        padding: 0.7rem;
+    }
+
+    .abrir-menu {
+        font-size: 1.8rem;
+    }
+
+    .buscador-admin {
+        gap: 7px;
+        padding: 9px;
+    }
+
+    .buscador-admin input {
+        font-size: 12px;
+    }
+
+    .logo {
+        max-width: 3rem;
+    }
+
+    .contenido-principal {
+        padding: 1rem 0.7rem;
+    }
+
+    .resumen-admin {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+    }
+
+    .tarjeta-resumen {
+        gap: 0.6rem;
+        padding: 0.8rem;
+    }
+
+    .icono-resumen {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+
+    .tarjeta-resumen h3 {
+        font-size: 0.78rem;
+    }
+
+    .numero-resumen {
+        font-size: 1.2rem;
+    }
+
+    .tarjeta-resumen span {
+        font-size: 0.65rem;
+    }
+
+    .seccion-calendario {
+        padding: 0.8rem;
+    }
+
+    .encabezado-calendario h2 {
+        font-size: 1.1rem;
+    }
+
+    .encabezado-calendario p {
+        font-size: 0.75rem;
+    }
+
+    .encabezado-calendario {
+        align-items: flex-start;
+    }
+
+    #exportar-pdf {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .controles-calendario {
+        gap: 0.5rem;
+    }
+
+    .navegacion-fechas {
+        gap: 0.3rem;
+    }
+
+    .navegacion-fechas h2 {
+        min-width: 105px;
+        font-size: 0.85rem;
+    }
+
+    .navegacion-fechas button,
+    #hoy,
+    .selector-vista button {
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+
+    .calendario {
+        gap: 2px;
+        padding: 2px;
+    }
+
+    .dia-semana {
+        padding: 6px 0;
+        font-size: 0.6rem;
+    }
+
+    .dia {
+        min-height: 65px;
+        padding: 2px;
+    }
+
+    .dia-vacio {
+        min-height: 65px;
+    }
+
+    .dia-numero {
+        font-size: 0.65rem;
+        margin-bottom: 3px;
+    }
+
+    .evento {
+        padding: 2px;
+        font-size: 7px;
+    }
+
+    .evento strong {
+        font-size: 7px;
+    }
+
+    .evento small {
+        font-size: 6px;
+    }
+
+    .calendario.vista-semanal .dia {
+        min-height: 90px;
+    }
+
+}
+
+
+/* =========================================
+   ADAPTACIÓN DEL PANEL CALENDARIO
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .panel-calendario {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-proximas-limpiezas {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .calendario-principal {
+        padding: 0.5rem;
+    }
+
+    .panel-calendario {
+        gap: 1rem;
+    }
+
 }

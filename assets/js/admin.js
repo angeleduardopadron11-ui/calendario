@@ -1,6 +1,6 @@
+
 // Importar módulos
 import { iniciarMenu } from "./menu.js";
-
 import { iniciarModales } from "./modales.js";
 
 import {
@@ -9,6 +9,9 @@ import {
 } from "./calendario.js";
 
 import { iniciarPDF } from "./pdf.js";
+
+// Nuevo módulo de tarjetas
+import { iniciarTarjetasAdmin } from "./tarjetasAdmin.js";
 
 
 // Iniciar menú
@@ -25,3 +28,6 @@ conectarModales({
 
 // Iniciar generación de PDF
 iniciarPDF(obtenerDatosReporte);
+
+// Iniciar tarjetas del panel administrativo
+iniciarTarjetasAdmin();
