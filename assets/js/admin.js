@@ -1,5 +1,3 @@
-
- // Importar módulos
 import { iniciarMenu } from "./menu.js";
 import { iniciarModales } from "./modales.js";
 

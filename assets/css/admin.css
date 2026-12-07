@@ -29,12 +29,7 @@ body {
     min-height: 100vh;
 }
 
-
-/* =========================================
-   2. MENÚ LATERAL
-   Se conservan sus estilos y funcionamiento
-========================================= */
-
+/* menu lateral */
 header {
     display: flex;
     align-items: center;
@@ -145,10 +140,7 @@ header {
     outline-offset: 3px;
 }
 
-/* =========================================
-   CERRAR SESIÓN DEL MENÚ LATERAL
-========================================= */
-
+/* cerrar sesion en el menu */
 .sidebar-cierre {
     margin-top: auto;
     padding: 20px;
@@ -174,11 +166,7 @@ header {
     color: #C6A869;
 }
 
-
-/* =========================================
-   3. BARRA SUPERIOR
-========================================= */
-
+/* barra superior */
 .barra-superior {
     width: 100%;
     min-height: 75px;
@@ -323,12 +311,7 @@ header {
     border-top: 1px solid var(--borde);
 }
 
-
-
-/* =========================================
-   4. CONTENIDO PRINCIPAL
-========================================= */
-
+/* contenido principal */
 .contenido-dashboard {
     width: 100%;
     min-width: 0;
@@ -341,11 +324,7 @@ header {
     padding: 1.8rem 2rem;
 }
 
-
-/* =========================================
-   5. BIENVENIDA
-========================================= */
-
+/* bienvenida */
 .bienvenida-admin {
     margin-bottom: 1.5rem;
 }
@@ -366,11 +345,7 @@ header {
     color: #AF8D6A;
 }
 
-
-/* =========================================
-   6. TARJETAS DE RESUMEN
-========================================= */
-
+/* tarjeta de resumen */
 .resumen-admin {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -428,11 +403,7 @@ header {
     color: #948A7D;
 }
 
-
-/* =========================================
-   7. SECCIÓN DEL CALENDARIO
-========================================= */
-
+/* seccion del calendario */
 .seccion-calendario {
     width: 100%;
     min-width: 0;
@@ -443,11 +414,7 @@ header {
     box-shadow: var(--sombra);
 }
 
-
-/* =========================================
-   DISTRIBUCIÓN: CALENDARIO Y PRÓXIMAS LIMPIEZAS
-========================================= */
-
+/* calendario y proximas limpiezas */
 .panel-calendario {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
@@ -470,10 +437,7 @@ header {
     padding: 10px; background: transparent; border-top: 1px solid rgba(198, 168, 105, 0.2);
 }
 
-/* =========================================
-   TARJETA DE PRÓXIMAS LIMPIEZAS
-========================================= */
-
+/* tarjetas de proximas limpiezas */
 .tarjeta-proximas-limpiezas {
     min-width: 0;
     padding: 1.2rem;
@@ -549,12 +513,7 @@ header {
     color: var(--texto-secundario);
 }
 
-
-
-/* =========================================
-   8. ENCABEZADO DEL CALENDARIO
-========================================= */
-
+/* encabezado del calendario */
 .encabezado-calendario {
     display: flex;
     align-items: center;
@@ -577,11 +536,7 @@ header {
     line-height: 1.5;
 }
 
-
-/* =========================================
-   9. BOTÓN EXPORTAR PDF
-========================================= */
-
+/* boton de exportar pdf */
 #exportar-pdf {
     display: inline-flex;
     align-items: center;
@@ -607,11 +562,7 @@ header {
     transform: translateY(-2px);
 }
 
-
-/* =========================================
-   10. CONTROLES DEL CALENDARIO
-========================================= */
-
+/* controles del calendario */
 .controles-calendario {
     display: flex;
     align-items: center;
@@ -677,11 +628,7 @@ header {
     color: var(--blanco);
 }
 
-
-/* =========================================
-   11. CUADRÍCULA DEL CALENDARIO
-========================================= */
-
+/* cuadriculas del calendario */
 .calendario {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -797,11 +744,7 @@ header {
     text-decoration: underline;
 }
 
-
-/* =========================================
-   12. VISTA SEMANAL
-========================================= */
-
+/* vista semanal */
 .calendario.vista-semanal {
     grid-template-columns: repeat(7, minmax(0, 1fr));
     align-items: stretch;
@@ -812,11 +755,7 @@ header {
     padding: 8px;
 }
 
-
-/* =========================================
-   13. MODALES
-========================================= */
-
+/* modales */
 .modal-evento {
     width: 90%;
     max-width: 500px;
@@ -884,11 +823,7 @@ header {
     filter: brightness(0.96);
 }
 
-
-/* =========================================
-   14. ACCIONES DE RESERVA
-========================================= */
-
+/* acciones de reservas */
 .acciones-reserva {
     display: flex;
     justify-content: flex-end;
@@ -940,9 +875,7 @@ header {
 }
 
 
-/* =========================================
-   15. TABLET
-========================================= */
+/* responsive */
 
 @media (max-width: 1050px) {
 
@@ -956,10 +889,6 @@ header {
 
 }
 
-
-/* =========================================
-   16. MÓVILES
-========================================= */
 
 @media (max-width: 760px) {
 
@@ -1041,10 +970,6 @@ header {
 
 }
 
-
-/* =========================================
-   17. TELÉFONOS PEQUEÑOS
-========================================= */
 
 @media (max-width: 480px) {
 
@@ -1187,10 +1112,6 @@ header {
 }
 
 
-/* =========================================
-   ADAPTACIÓN DEL PANEL CALENDARIO
-========================================= */
-
 @media (max-width: 1050px) {
 
     .panel-calendario {
@@ -1215,14 +1136,7 @@ header {
 
 }
 
-
-
-
-
-/* =========================================
-   REGISTROS DE PRÓXIMAS LIMPIEZAS
-========================================= */
-
+/* registro de proximas limpiezas */
 #lista-proximas-limpiezas {
     display: flex;
     flex-direction: column;
@@ -1267,10 +1181,8 @@ header {
     color: var(--dorado);
 }
 
-/* =========================================
-   PAGINACIÓN DE PRÓXIMAS LIMPIEZAS
-========================================= */
 
+/* paginacion de limpiezas */
 .paginacion-proximas {
     display: flex;
     align-items: center;
@@ -1334,10 +1246,7 @@ header {
     white-space: nowrap;
 }
 
-
-/* =========================================
-   18. AJUSTE DE ESPACIOS Y TARJETAS
-========================================= */
+/* ajustes de espacios y tarjetas */
 
 /* Subir ligeramente el contenido principal */
 .contenido-principal {
@@ -1415,12 +1324,7 @@ header {
 }
 
 
-
-
-/* =========================================
-   NUEVA DISTRIBUCIÓN DE LA BARRA SUPERIOR
-========================================= */
-
+/* nueva distribucion de barra superior */
 .barra-superior {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -1445,7 +1349,7 @@ header {
     justify-self: end;
 }
 
-/* Adaptación a pantallas pequeñas */
+/*responsive*/
 @media (max-width: 760px) {
     .barra-superior {
         gap: 0.8rem;

@@ -3,10 +3,7 @@ import { obtenerLimpiezas } from "./limpiezasStorage.js";
 
 export function iniciarTarjetasAdmin() {
 
-    // =====================================
     // 1. CONTADORES DEL PANEL
-    // =====================================
-
     const contadores = document.querySelectorAll(
         ".tarjeta-resumen .numero-resumen"
     );
@@ -68,11 +65,7 @@ export function iniciarTarjetasAdmin() {
         window.addEventListener("limpiezasActualizadas", actualizarContadoresLimpieza);
     }
 
-
-    // =====================================
     // 2. TARJETA DE PRÓXIMAS LIMPIEZAS
-    // =====================================
-
     const contenedor = document.querySelector(
         "#lista-proximas-limpiezas"
     );

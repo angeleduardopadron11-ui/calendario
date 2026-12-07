@@ -59,7 +59,7 @@ function renderizarTabla() {
                 <td><span class="badge-estado ${claseEstado}">${tarea.estado}</span></td>
                 <td style="text-align: center;">
                     <input type="checkbox" class="check-tarea" ${isChecked} 
-                           onchange="actualizarEstadoPython(${tarea.id}, this.checked)">
+                        onchange="actualizarEstadoPython(${tarea.id}, this.checked)">
                 </td>
             </tr>
         `;

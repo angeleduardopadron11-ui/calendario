@@ -1,10 +1,8 @@
-// 1. Importamos la función de tu menú modular
 import { iniciarMenu } from "./menu.js";
 
-// 2. ¡La ejecutamos! (Esto hace que el menú funcione con la clase "nav-visible")
 iniciarMenu();
 
-// --- DATOS SIMULADOS (MOCK DATA) ---
+// --- DATOS SIMULADOS 
 const misTareas = [
     {
         id: 1,

@@ -139,10 +139,7 @@ body {
     margin-top: 10px;
 }
 
-/* =========================================
-   6. INFORMACIÓN PERSONAL
-========================================= */
-
+/* informacion personal */
 .informacion-perfil {
     margin-bottom: 25px;
 }
@@ -155,10 +152,7 @@ body {
     border-bottom: 1px solid #EEE6DD;
 }
 
-/* =========================================
-   7. DISTRIBUCIÓN DE CAMPOS
-========================================= */
-
+/* distribucion de campos */
 .informacion-perfil {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -222,10 +216,7 @@ body {
     font-size: 14px;
 }
 
-/* =========================================
-   8. ACCIONES
-========================================= */
-
+/* acciones */
 .acciones-perfil {
     display: flex;
     justify-content: center;
@@ -261,10 +252,7 @@ body {
     transform: translateY(0);
 }
 
-/* =========================================
-   9. RESPONSIVE
-========================================= */
-
+/* responsive */
 @media (max-width: 650px) {
 
     .contenedor-perfil {

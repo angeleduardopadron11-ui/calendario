@@ -10,25 +10,14 @@ import {
 } from "./limpiezasStorage.js";
 
 
-// =========================================
 // INICIAR MENÚ
-// =========================================
-
 iniciarMenu();
 
-
-// =========================================
 // OBTENER LIMPIEZAS GUARDADAS
-// =========================================
-
 let limpiezas = obtenerLimpiezas();
 
 
-
-// =========================================
 // CONTROL DE CÓDIGOS
-// =========================================
-
 let siguienteCodigo = limpiezas.reduce((mayor, limpieza) => {
 
     const numero = Number(limpieza.codigo.split("-")[1]);
@@ -37,10 +26,7 @@ let siguienteCodigo = limpiezas.reduce((mayor, limpieza) => {
 
 }, 0) + 1;
 
-
-// =========================================
 // ELEMENTOS HTML
-// =========================================
 
 // LISTADO
 const listaLimpiezas = document.querySelector("#lista-limpiezas");
@@ -68,9 +54,7 @@ const campoFecha = document.querySelector("#fecha-limpieza");
 const campoObservaciones = document.querySelector("#observaciones");
 
 
-// =========================================
 // VARIABLES DE CONTROL
-// =========================================
 
 // Cantidad de tarjetas por página
 const LIMPIEZAS_POR_PAGINA = 4;
@@ -82,10 +66,7 @@ let paginaActual = 1;
 let indiceLimpiezaEditando = null;
 
 
-// =========================================
 // FORMATEAR FECHAS
-// =========================================
-
 function formatearFecha(fecha) {
 
     const [anio, mes, dia] = fecha.split("-");
@@ -95,10 +76,7 @@ function formatearFecha(fecha) {
 }
 
 
-// =========================================
 // ACTUALIZAR PAGINACIÓN
-// =========================================
-
 function actualizarPaginacion() {
 
     const totalPaginas = Math.max(
@@ -125,10 +103,7 @@ function actualizarPaginacion() {
 }
 
 
-// =========================================
 // MOSTRAR LIMPIEZAS
-// =========================================
-
 function mostrarLimpiezas() {
 
     // Limpiar tarjetas anteriores
@@ -291,10 +266,7 @@ function mostrarLimpiezas() {
 }
 
 
-
-// =========================================
 // BOTÓN PÁGINA ANTERIOR
-// =========================================
 
 botonAnterior.addEventListener("click", () => {
 
@@ -309,9 +281,7 @@ botonAnterior.addEventListener("click", () => {
 });
 
 
-// =========================================
 // BOTÓN PÁGINA SIGUIENTE
-// =========================================
 
 botonSiguiente.addEventListener("click", () => {
 
@@ -330,9 +300,7 @@ botonSiguiente.addEventListener("click", () => {
 });
 
 
-// =========================================
 // ABRIR MODAL PARA NUEVA LIMPIEZA
-// =========================================
 
 botonNuevaLimpieza.addEventListener("click", () => {
 
@@ -347,9 +315,7 @@ botonNuevaLimpieza.addEventListener("click", () => {
 });
 
 
-// =========================================
 // CERRAR MODAL
-// =========================================
 
 botonCerrarModal.addEventListener("click", () => {
 
@@ -364,9 +330,7 @@ botonCancelarFormulario.addEventListener("click", () => {
 });
 
 
-// =========================================
 // GUARDAR O ACTUALIZAR LIMPIEZAS
-// =========================================
 
 formularioLimpieza.addEventListener("submit", (event) => {
 
@@ -404,9 +368,7 @@ formularioLimpieza.addEventListener("submit", (event) => {
     };
 
 
-    // =====================================
     // COMPROBAR SI EDITAMOS O REGISTRAMOS
-    // =====================================
 
     if (indiceLimpiezaEditando !== null) {
 
@@ -451,9 +413,5 @@ formularioLimpieza.addEventListener("submit", (event) => {
 
 });
 
-
-// =========================================
 // CARGA INICIAL
-// =========================================
-
 mostrarLimpiezas();

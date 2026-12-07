@@ -23,18 +23,12 @@ body {
     transform: translateX(0);
 }
 
-/* =================================
-   CONTENEDOR PRINCIPAL
-================================= */
-
+/* contenido principal */
 .contenedor-limpiezas {
     padding: 2rem;
 }
 
-/* =================================
-   ENCABEZADO DE LA PÁGINA
-================================= */
-
+/* encabezado de pagina */
 .encabezado-pagina {
     margin-bottom: 2rem;
 }
@@ -55,10 +49,7 @@ body {
     color: #AF8D6A;
 }
 
-/* =================================
-   BOTÓN NUEVA LIMPIEZA
-================================= */
-
+/* boton nueva limpieza */
 .acciones-limpiezas {
     display: flex;
     justify-content: flex-end;
@@ -101,10 +92,7 @@ body {
     align-content: start;
 }
 
-/* =========================================
-   ESTADO VACÍO
-========================================= */
-
+/* estado vacio */
 .estado-vacio {
     grid-column: 1 / -1;
     width: 100%;
@@ -148,10 +136,8 @@ body {
     line-height: 1.5;
     max-width: 300px;
 }
-/* =================================
-   TARJETAS DE LIMPIEZA
-================================= */
 
+/* tarjeta de limpieza */
 .card-limpieza {
     background-color: #FFFFFF;
     border: 1px solid #E5DED3;
@@ -206,10 +192,7 @@ body {
     gap: 8px;
 }
 
-/* =================================
-   BOTONES DE LAS TARJETAS
-================================= */
-
+/* botones de las tarjetas */
 .botones-limpieza {
     display: flex;
     justify-content: center;
@@ -255,10 +238,7 @@ body {
     filter: brightness(.95);
 }
 
-/* =================================
-   PAGINACIÓN DEL LIBRO
-================================= */
-
+/* paginacion del libro */
 .paginacion-limpiezas {
     display: flex;
     justify-content: center;
@@ -299,10 +279,7 @@ body {
     text-align: center;
 }
 
-/* =================================
-   VENTANA MODAL DE LIMPIEZAS
-================================= */
-
+/* ventana modal de limpieza */
 .modal-limpieza {
     width: 90%;
     max-width: 550px;
@@ -350,10 +327,7 @@ body {
     color: #AF8D6A;
 }
 
-/* =================================
-   FORMULARIO
-================================= */
-
+/* formulario */
 .form-limpieza {
     padding: 1.5rem;
 }
@@ -405,10 +379,7 @@ body {
     cursor: default;
 }
 
-/* =================================
-   BOTONES DEL FORMULARIO
-================================= */
-
+/* botones del formulario */
 .acciones-formulario {
     display: flex;
     justify-content: flex-end;
@@ -448,10 +419,7 @@ body {
     background-color: #806448;
 }
 
-/* =================================
-   DISEÑO RESPONSIVE
-================================= */
-
+/* responsive */
 @media (max-width: 600px) {
 
     .contenedor-limpiezas {

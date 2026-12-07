@@ -1,4 +1,3 @@
-
 // CLAVE DEL ALMACENAMIENTO
 const CLAVE_LIMPIEZAS = "bdn_limpiezas";
 

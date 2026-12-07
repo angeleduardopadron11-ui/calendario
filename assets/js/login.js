@@ -1,4 +1,3 @@
-
 const $submit = document.getElementById("submit"),
     $password = document.getElementById("password"),
     $username = document.getElementById("username"),
@@ -47,10 +46,6 @@ document.getElementById("login-form").addEventListener("submit", (e) => {
 });
 
 //ventana modal para recuperar contraseña
-// =================================
-// MODAL RECUPERAR CONTRASEÑA
-// =================================
-
 const $abrirRecuperacion = document.getElementById("abrir-recuperacion");
 const $modalRecuperacion = document.getElementById("modal-recuperacion");
 const $cerrarModal = document.getElementById("cerrar-modal");

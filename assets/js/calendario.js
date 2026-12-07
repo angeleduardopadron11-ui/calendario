@@ -337,9 +337,7 @@ function obtenerInicioSemana(fecha){
     return inicio;
 }
 
-/* =================================
-DATOS PARA GENERAR EL REPORTE PDF
-================================= */
+//datos para generar el formato pdf
 
 export function obtenerDatosReporte() {
     return {

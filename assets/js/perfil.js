@@ -17,10 +17,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const botonGuardar = document.querySelector("#guardar-perfil");
     const enlaceVolver = document.querySelector(".volver");
 
-    // =================================
-    // IDENTIFICAR EL ROL
-    // =================================
 
+    // IDENTIFICAR EL ROL
     const rol = sessionStorage.getItem("rol");
 
     const nombresRoles = {
@@ -44,18 +42,12 @@ document.addEventListener("DOMContentLoaded", () => {
     rolInput.value = nombresRoles[rol];
     enlaceVolver.href = paginas[rol];
 
-    // =================================
     // ALMACENAMIENTO DEL PERFIL
-    // =================================
-
     const clavePerfil = `bdn_perfil_${rol}`;
 
     let fotoPerfil = "";
 
-    // =================================
     // MOSTRAR FOTO DE PERFIL
-    // =================================
-
     function mostrarFoto(foto) {
 
         avatar.innerHTML = "";
@@ -81,10 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // =================================
     // CARGAR DATOS GUARDADOS
-    // =================================
-
     function cargarPerfil() {
 
         const datos = localStorage.getItem(clavePerfil);
@@ -105,10 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mostrarFoto(fotoPerfil);
     }
 
-    // =================================
     // SELECCIONAR FOTO
-    // =================================
-
     fotoInput.addEventListener("change", () => {
 
         const archivo = fotoInput.files[0];
@@ -143,10 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    // =================================
     // GUARDAR PERFIL
-    // =================================
-
     botonGuardar.addEventListener("click", () => {
 
         const perfil = {
@@ -176,10 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    // =================================
     // INICIAR PERFIL
-    // =================================
-
     cargarPerfil();
 
 });

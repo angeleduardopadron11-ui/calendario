@@ -267,10 +267,6 @@ form button:hover {
 }
 
 /* ventana modal para recuperar contraseña */
-/* =================================
-   MODAL RECUPERAR CONTRASEÑA
-================================= */
-
 .modal {
     display: none;
     position: fixed;

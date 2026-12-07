@@ -36,9 +36,7 @@ header .logo {
     box-sizing: border-box;
 }
 
-/* =========================================
-   2. ENCABEZADO Y KPIS (COMPACTADOS)
-   ========================================= */
+/* ENCABEZADO Y KPIS (COMPACTADOS) */
 .encabezado-dashboard {
     text-align: center;
     margin: 0 0 15px 0; /* Eliminado el -150px, ahora es un margen normal */
@@ -83,9 +81,7 @@ header .logo {
 .text-naranja { color: #e67e22; }
 .text-verde { color: #28a745; }
 
-/* =========================================
-   3. GRID PRINCIPAL (TABLA Y ACTIVIDAD)
-   ========================================= */
+/* GRID PRINCIPAL (TABLA Y ACTIVIDAD) */
 .dashboard-grid {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -102,9 +98,7 @@ header .logo {
     min-height: 400px;
 }
 
-/* =========================================
-   4. COLUMNA IZQUIERDA: TABLA
-   ========================================= */
+/* COLUMNA IZQUIERDA: TABLA */
 .tabla-contenedor {
     background: #FFFFFF;
     padding: 20px;
@@ -163,9 +157,7 @@ header .logo {
 .btn-pagina:disabled { border-color: #ddd; color: #aaa; cursor: not-allowed; background: #fafafa; }
 #info-pagina { font-size: 0.85rem; color: #7A7A7A; font-weight: 500; }
 
-/* =========================================
-   5. COLUMNA DERECHA: ACTIVIDAD
-   ========================================= */
+/* COLUMNA DERECHA: ACTIVIDAD */
 .panel-actividad {
     background: #FFFFFF;
     padding: 20px;
@@ -200,9 +192,7 @@ header .logo {
     padding: 10px; background: transparent; border-top: 1px solid rgba(198, 168, 105, 0.2);
 }
 
-/* =========================================
-   6. MENÚ HAMBURGUESA (TUS ESTILOS)
-   ========================================= */
+/* MENÚ HAMBURGUESA */
 .nav {
     position: fixed !important; top: 0 !important; left: 0 !important; right: auto !important;    
     width: 300px !important; height: 100vh !important;
