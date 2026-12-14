@@ -14,9 +14,13 @@ import { iniciarTarjetasAdmin } from "./tarjetasAdmin.js";
 // Módulo del buscador
 import { iniciarBuscadorAdmin } from "./buscadorAdmin.js";
 
+import { iniciarReloj } from "./reloj.js";
+
 
 // Iniciar menú
 iniciarMenu();
+
+
 
 // Iniciar ventanas modales
 const { abrirModal, abrirListaEventos } = iniciarModales();
@@ -35,3 +39,5 @@ iniciarTarjetasAdmin();
 
 // Iniciar buscador de limpiezas
 iniciarBuscadorAdmin();
+
+iniciarReloj();
