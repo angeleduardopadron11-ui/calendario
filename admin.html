@@ -10,7 +10,13 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet" href="assets/css/inmueble.css">
-    <link rel="stylesheet" href="assets/css/admin.css">
+
+    <link rel="stylesheet" href="assets/css/admin/admin-base.css">
+    <link rel="stylesheet" href="assets/css/admin/admin-menu.css">
+    <link rel="stylesheet" href="assets/css/admin/admin-tarjetas.css">
+    <link rel="stylesheet" href="assets/css/admin/admin-calendario.css">
+    <link rel="stylesheet" href="assets/css/admin/admin-modales.css">
+    <link rel="stylesheet" href="assets/css/admin/admin-responsive.css">
 
     <link rel="icon" type="image/png" href="assets/img/logo.png">
 
@@ -138,7 +144,7 @@
             <!-- contenido principal -->
             <main class="contenido-principal">
 
-                <!-- BIENVENIDA -->
+                <!-- BIENVENIDA  
                 <section class="bienvenida-admin">
 
                     <h1>Bienvenida al panel administrativo</h1>
@@ -146,183 +152,141 @@
                     <p>
                         Gestiona los inmuebles y organiza los servicios
                         de limpieza de BDN Apartments.
-                    </p>
+                    </p> -->
+            
 
                 </section>
 
-                <!-- tarjetas de resumen -->
-                <section class="resumen-admin">
+        
+<!-- DISTRIBUCIÓN PRINCIPAL: TARJETAS + CALENDARIO -->
+<section class="resumen-admin">
 
-                    <!-- TARJETA 1: INMUEBLES -->
-                    <article class="tarjeta-resumen">
+    <!-- TARJETAS DEL LADO IZQUIERDO -->
+    <div class="resumen-lateral resumen-izquierda">
 
-                        <div class="icono-resumen">
-                            <i class="bi bi-buildings"></i>
-                        </div>
+        <article class="tarjeta-resumen">
+            <div class="icono-resumen">
+                <i class="bi bi-buildings"></i>
+            </div>
 
-                        <div>
-                            <h3>Inmuebles registrados</h3>
-                            <p class="numero-resumen">0</p>
-                            <span>Total de inmuebles</span>
-                        </div>
+            <div>
+                <h3>Inmuebles registrados</h3>
+                <p class="numero-resumen">0</p>
+                <span>Total de inmuebles</span>
+            </div>
+        </article>
 
-                    </article>
+        <article class="tarjeta-resumen">
+            <div class="icono-resumen">
+                <i class="bi bi-brush"></i>
+            </div>
 
-
-                    <!-- TARJETA 2: LIMPIEZAS -->
-                    <article class="tarjeta-resumen">
-
-                        <div class="icono-resumen">
-                            <i class="bi bi-brush"></i>
-                        </div>
-
-                        <div>
-                            <h3>Servicios de limpieza</h3>
-                            <p class="numero-resumen">0</p>
-                            <span>Limpiezas registradas</span>
-                        </div>
-
-                    </article>
-
-
-                    <!-- TARJETA 3: LIMPIEZAS DE HOY -->
-                    <article class="tarjeta-resumen">
-
-                        <div class="icono-resumen">
-                            <i class="bi bi-calendar-check"></i>
-                        </div>
-
-                        <div>
-                            <h3>Limpiezas de hoy</h3>
-                            <p class="numero-resumen">0</p>
-                            <span>Servicios programados</span>
-                        </div>
-
-                    </article>
-
-
-                    <!-- TARJETA 4: PERSONAL -->
-                    <article class="tarjeta-resumen">
-
-                        <div class="icono-resumen">
-                            <i class="bi bi-people"></i>
-                        </div>
-
-                        <div>
-                            <h3>Personal registrado</h3>
-                            <p class="numero-resumen">--</p>
-                            <span>Equipo de limpieza</span>
-                        </div>
-
-                    </article>
-
-                </section>
-
-
-        <!-- calendario y proximas limpiezas -->
-<section class="seccion-calendario">
-
-    <!-- ENCABEZADO -->
-    <div class="encabezado-calendario">
-
-        <div>
-            <h2>Calendario de limpieza</h2>
-            <p>Consulta y organiza los servicios de limpieza.</p>
-        </div>
-
-        <button type="button" id="exportar-pdf">
-            <i class="bi bi-filetype-pdf"></i>
-            Exportar PDF
-        </button>
+            <div>
+                <h3>Servicios de limpieza</h3>
+                <p class="numero-resumen">0</p>
+                <span>Limpiezas registradas</span>
+            </div>
+        </article>
 
     </div>
 
-    <!-- DISTRIBUCIÓN DE DOS COLUMNAS -->
-    <div class="panel-calendario">
 
-        <!-- COLUMNA IZQUIERDA: CALENDARIO -->
-        <div class="calendario-principal">
+    <!-- CALENDARIO CENTRAL -->
+    <section class="seccion-calendario">
 
-            <div class="controles-calendario">
+        <div class="encabezado-calendario">
 
-                <div class="navegacion-fechas">
-
-                    <button id="anterior" type="button">
-                        Anterior
-                    </button>
-
-                    <h2 id="fecha-actual">
-                        Noviembre 2026
-                    </h2>
-
-                    <button id="siguiente" type="button">
-                        Siguiente
-                    </button>
-
-                </div>
-
-                <button id="hoy" type="button">
-                    Hoy
-                </button>
-
-                <div class="selector-vista">
-
-                    <button id="vista-mensual"
-                        class="vista-activa" type="button">
-                        Mensual
-                    </button>
-
-                    <button id="vista-semanal" type="button">
-                        Semanal
-                    </button>
-
-                </div>
-
+            <div>
+                <h2>Calendario de limpieza</h2>
+                <p>Consulta y organiza los servicios de limpieza.</p>
             </div>
 
-            <!-- CUADRÍCULA DEL CALENDARIO -->
-            <div id="calendario" class="calendario"></div>
+            <button type="button" id="exportar-pdf">
+                <i class="bi bi-filetype-pdf"></i>
+                Exportar PDF
+            </button>
 
         </div>
 
-        <!-- COLUMNA DERECHA: PRÓXIMAS LIMPIEZAS -->
-        <aside class="tarjeta-proximas-limpiezas">
+        <div class="panel-calendario">
 
-            <div class="encabezado-proximas">
+            <div class="calendario-principal">
 
-                <div>
-                    <h2>Próximas limpiezas</h2>
-                    <p>Servicios programados</p>
+                <div class="controles-calendario">
+
+                    <div class="navegacion-fechas">
+
+                        <button id="anterior" type="button">
+                            Anterior
+                        </button>
+
+                        <h2 id="fecha-actual">Noviembre 2026</h2>
+
+                        <button id="siguiente" type="button">
+                            Siguiente
+                        </button>
+
+                    </div>
+
+                    <button id="hoy" type="button">Hoy</button>
+
+                    <div class="selector-vista">
+
+                        <button id="vista-mensual"
+                            class="vista-activa" type="button">
+                            Mensual
+                        </button>
+
+                        <button id="vista-semanal" type="button">
+                            Semanal
+                        </button>
+
+                    </div>
+
                 </div>
 
-                <i class="bi bi-brush"></i>
+                <div id="calendario" class="calendario"></div>
 
             </div>
 
-            <!-- AQUÍ APARECERÁN LAS LIMPIEZAS -->
-            <div id="lista-proximas-limpiezas">
+        </div>
 
-                <div class="sin-proximas-limpiezas">
+    </section>
 
-                    <i class="bi bi-calendar-check"></i>
 
-                    <h3>No hay limpiezas próximas</h3>
+    <!-- TARJETAS DEL LADO DERECHO -->
+    <div class="resumen-lateral resumen-derecha">
 
-                    <p>
-                        Aquí aparecerán las nuevas limpiezas
-                        que se agreguen al calendario.
-                    </p>
-
-                </div>
-
+        <article class="tarjeta-resumen">
+            <div class="icono-resumen">
+                <i class="bi bi-calendar-check"></i>
             </div>
 
-        </aside>
+            <div>
+                <h3>Limpiezas de hoy</h3>
+                <p class="numero-resumen">0</p>
+                <span>Servicios programados</span>
+            </div>
+        </article>
+
+        <article class="tarjeta-resumen">
+            <div class="icono-resumen">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <div>
+                <h3>Personal registrado</h3>
+                <p class="numero-resumen">--</p>
+                <span>Equipo de limpieza</span>
+            </div>
+        </article>
 
     </div>
 
 </section>
 
+
+        
     <!-- modal/detalles de evento -->
     <dialog id="modal-evento" class="modal-evento">
 

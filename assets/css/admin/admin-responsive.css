@@ -1,0 +1,113 @@
+/* responsive reloj */
+@media (max-width: 900px) {
+    .marca-texto {
+        display: none; 
+    }
+
+    .marca-bdn {
+        padding: 6px 10px;
+    }
+
+    .logo-superior {
+        height: 52px;
+        max-width: 85px;
+    }
+}
+
+@media (max-width: 600px) {
+    .zona-derecha-barra {
+        gap: 8px;
+    }
+
+    .separador-barra {
+        height: 300px;
+    }
+
+    .reloj-hora {
+        font-size: 0.88rem;
+    }
+
+    .reloj-fecha {
+        display: none; 
+    }
+
+    .logo-superior {
+        height: 42px;
+        max-width: 68px;
+    }
+}
+
+/* responsive calendario */
+@media (max-width: 760px) {
+
+    .calendario .dia,
+    .calendario .dia-vacio {
+        min-height: 52px;
+        height: 52px;
+        padding: 3px;
+    }
+
+    .calendario .dia-numero {
+        font-size: 0.7rem;
+    }
+
+    .indicador-evento {
+        width: 7px;
+        height: 7px;
+        min-width: 7px;
+    }
+
+    .calendario.vista-semanal .dia {
+        min-height: 75px;
+        height: 75px;
+    }
+
+}
+
+/* =========================================
+   MÓVILES
+========================================= */
+
+@media (max-width: 480px) {
+
+    .calendario .dia,
+    .calendario .dia-vacio {
+        min-height: 45px;
+        height: 45px;
+        padding: 2px;
+    }
+
+    .calendario .dia-numero {
+        font-size: 0.65rem;
+    }
+
+    .calendario .dia-eventos {
+        gap: 3px;
+    }
+
+    .indicador-evento {
+        width: 6px;
+        height: 6px;
+        min-width: 6px;
+    }
+
+    .calendario.vista-semanal .dia {
+        min-height: 65px;
+        height: 65px;
+    }
+
+}
+
+/* responsive modal */
+@media (max-width: 480px) {
+
+    dialog.modal-evento[open] {
+        width: 94% !important;
+        max-height: 90vh !important;
+    }
+
+    dialog.modal-evento .modal-cuerpo {
+        padding: 1rem !important;
+    }
+
+}

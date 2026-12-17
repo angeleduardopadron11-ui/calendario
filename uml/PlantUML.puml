@@ -1,0 +1,16 @@
+@startuml
+autonumber
+skinparam shadowing false
+skinparam responseMessageBelowArrow true
+
+actor "Gerente" as Gerente
+participant "Sistema / iCal" as iCal
+actor "Jefe de Empresa" as Jefe
+actor "Personal de limpieza" as Limpieza
+
+Gerente -> iCal : Genera y configura el link
+iCal --> Jefe : Recibe la info del link
+Gerente -> Jefe : Envía calendario (antes de la limpieza)
+Jefe -> Limpieza : Indica las actividades
+iCal --> Limpieza : Recibe info del link
+@enduml

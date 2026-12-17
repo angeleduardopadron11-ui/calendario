@@ -1,0 +1,119 @@
+/* =========================================
+   RESTAURAR DISEÑO DE VENTANAS MODALES
+========================================= */
+
+dialog.modal-evento[open] {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+
+    width: 90% !important;
+    max-width: 500px !important;
+    max-height: 85vh !important;
+
+    padding: 0 !important;
+    overflow-y: auto !important;
+
+    border: none !important;
+    border-radius: 12px !important;
+
+    background-color: #FFFFFF !important;
+    color: #292723 !important;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15) !important;
+
+    z-index: 9999 !important;
+}
+
+/* Fondo oscuro detrás de la ventana */
+
+dialog.modal-evento::backdrop {
+    background-color: rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Encabezado */
+
+dialog.modal-evento .modal-encabezado {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 1rem !important;
+
+    padding: 1.2rem !important;
+
+    background-color: #FEFAF3 !important;
+}
+
+/* Título */
+
+dialog.modal-evento .modal-encabezado h2 {
+    margin: 0 !important;
+    font-size: 1.1rem !important;
+    color: #292723 !important;
+}
+
+/* Botón cerrar */
+
+dialog.modal-evento .modal-encabezado button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 32px !important;
+    height: 32px !important;
+
+    border: none !important;
+    border-radius: 50% !important;
+
+    background: transparent !important;
+    color: #806448 !important;
+
+    font-size: 1.8rem !important;
+    cursor: pointer !important;
+}
+
+dialog.modal-evento .modal-encabezado button:hover {
+    background-color: #EFE5D8 !important;
+}
+
+/* Cuerpo */
+
+dialog.modal-evento .modal-cuerpo {
+    padding: 1.5rem !important;
+    background-color: #FFFFFF !important;
+}
+
+/* Código y fecha */
+
+dialog.modal-evento .modal-cuerpo h3 {
+    margin: 0 0 1rem !important;
+    color: #AF8D6A !important;
+    font-size: 1.05rem !important;
+}
+
+/* Detalles */
+
+dialog.modal-evento .detalle-evento {
+    margin-bottom: 12px !important;
+    line-height: 1.5 !important;
+    color: #292723 !important;
+}
+
+dialog.modal-evento .detalle-evento p {
+    margin: 0 !important;
+    font-size: 0.95rem !important;
+}
+
+/* Elementos de la lista de eventos */
+
+dialog.modal-evento .evento-lista {
+    margin-bottom: 10px !important;
+    padding: 12px !important;
+    border-radius: 8px !important;
+}
+
+dialog.modal-evento .evento-lista:hover {
+    filter: brightness(0.96);
+}
+
+

@@ -1,0 +1,155 @@
+/* contenido principal */
+.contenido-dashboard {
+    width: 100%;
+    min-width: 0;
+}
+
+.contenido-principal {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 1.8rem 2rem;
+}
+
+/* bienvenida */
+.bienvenida-admin {
+    margin-bottom: 1.5rem;
+}
+
+.bienvenida-admin h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+    color: #C6A869;
+}
+
+.bienvenida-admin p {
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #AF8D6A;
+}
+
+/* tarjeta de resumen */
+.resumen-admin {
+    display: grid;
+    grid-template-columns: minmax(145px, 0.8fr) minmax(0, 2.8fr) minmax(145px, 0.8fr);
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+/* TARJETAS LATERALES */
+
+.resumen-lateral {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+/* TARJETAS DE RESUMEN */
+
+.tarjeta-resumen {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    min-width: 0;
+    min-height: 125px;
+    padding: 1rem;
+    background-color: var(--blanco);
+    border: 1px solid #EAE2D7;
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-resumen:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(41, 39, 35, 0.08);
+}
+
+/* ICONOS */
+
+.icono-resumen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    background-color: var(--fondo-suave);
+    border-radius: 10px;
+    color: var(--dorado);
+    font-size: 1.2rem;
+}
+
+/* TEXTOS */
+
+.tarjeta-resumen h3 {
+    font-size: 0.85rem;
+    color: var(--texto-secundario);
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+}
+
+.numero-resumen {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    margin-bottom: 0.2rem;
+}
+
+.tarjeta-resumen span {
+    font-size: 0.72rem;
+    color: #948A7D;
+}
+
+/* =========================================
+   CALENDARIO CENTRAL
+========================================= */
+
+.seccion-calendario {
+    width: 100%;
+    min-width: 0;
+    padding: 1.3rem;
+    background-color: var(--blanco);
+    border: 1px solid #EAE2D7;
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+}
+
+.panel-calendario {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.calendario-principal {
+    width: 100%;
+    min-width: 0;
+    padding: 1rem;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+.calendario-principal {
+    min-width: 0;
+    padding: 1rem;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+
+
+.footer-bdn {
+    flex-shrink: 0; text-align: center; color: #7A7A7A; font-size: 0.75rem;
+    padding: 10px; background: transparent; border-top: 1px solid rgba(198, 168, 105, 0.2);
+}
+

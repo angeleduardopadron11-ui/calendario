@@ -1,0 +1,257 @@
+/* encabezado del calendario */
+.encabezado-calendario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    padding: 0;
+}
+
+.encabezado-calendario h2 {
+    font-size: 1.25rem;
+    color: var(--texto-oscuro);
+    margin-bottom: 0.3rem;
+}
+
+.encabezado-calendario p {
+    font-size: 0.85rem;
+    color: #948A7D;
+    line-height: 1.5;
+}
+
+/* boton de exportar pdf */
+#exportar-pdf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background-color: var(--dorado);
+    color: var(--blanco);
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#exportar-pdf i {
+    font-size: 17px;
+}
+
+#exportar-pdf:hover {
+    background-color: var(--dorado-hover);
+    transform: translateY(-2px);
+}
+
+/* controles del calendario */
+.controles-calendario {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.navegacion-fechas {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navegacion-fechas h2 {
+    min-width: 140px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--texto-oscuro);
+}
+
+.navegacion-fechas button,
+#hoy,
+.selector-vista button {
+    padding: 9px 13px;
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    background-color: var(--blanco);
+    color: #5c5349;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.navegacion-fechas button:hover,
+#hoy:hover,
+.selector-vista button:hover {
+    background-color: var(--fondo-suave);
+    border-color: var(--dorado);
+    color: var(--dorado-hover);
+}
+
+.selector-vista {
+    display: flex;
+    gap: 6px;
+    padding: 4px;
+    margin-left: auto;
+    background-color: var(--fondo-suave);
+    border-radius: 10px;
+}
+
+.selector-vista .vista-activa {
+    background-color: var(--dorado);
+    border-color: var(--dorado);
+    color: var(--blanco);
+}
+
+.selector-vista .vista-activa:hover {
+    background-color: var(--dorado-hover);
+    color: var(--blanco);
+}
+
+/* cuadriculas del calendario */
+.calendario {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 4px;
+    width: 100%;
+    margin: 0 auto;
+    min-width: 0;
+    padding: 0;
+    background-color: var(--blanco);
+}
+
+/* Días de la semana */
+
+.dia-semana {
+    min-width: 0;
+    padding: 10px 3px;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--texto-secundario);
+    background-color: var(--bg-crema);
+    border-radius: 5px;
+}
+
+/* Casillas de los días */
+
+.dia {
+    min-width: 0;
+    min-height: 90px;
+    padding: 7px;
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+    color: var(--texto-oscuro);
+    overflow-wrap: anywhere;
+}
+
+.dia:hover {
+    background-color: #FCFAF6;
+}
+
+.dia-hoy {
+    background-color: var(--fondo-suave);
+    border: 2px solid var(--dorado);
+}
+
+
+
+/* =========================================
+   CALENDARIO COMPACTO CON INDICADORES
+========================================= */
+
+/* Casillas del calendario mensual */
+.calendario .dia {
+    min-height: 58px;
+    height: 58px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    overflow: hidden;
+}
+
+/* Espacios vacíos */
+.calendario .dia-vacio {
+    min-height: 58px;
+    height: 58px;
+}
+
+/* Número del día */
+.calendario .dia-numero {
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+/* Contenedor de indicadores */
+.calendario .dia-eventos {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+    pointer-events: none;
+}
+
+/* Círculos */
+.indicador-evento {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    border-radius: 50%;
+}
+
+/* Indicador de limpieza */
+.indicador-limpieza {
+    background-color: #6A9B70;
+}
+
+/* Indicador de reserva */
+.indicador-reserva {
+    background-color: #5686B5;
+}
+
+/* Días que contienen eventos */
+.dia-con-eventos {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.dia-con-eventos:hover {
+    background-color: #F5EBDD;
+}
+
+/* Mantener resaltado del día actual */
+.dia-hoy {
+    border-color: var(--dorado);
+}
+
+/* Resaltar día encontrado por el buscador */
+.dia-encontrado {
+    position: relative !important;
+    background-color: #F5EBDD !important;
+    border: 2px solid #AF8D6A !important;
+    border-radius: 10px !important;
+    box-shadow: 0 0 0 3px rgba(175, 141, 106, 0.20) !important;
+    z-index: 2;
+}
+
+/* =========================================
+   VISTA SEMANAL COMPACTA
+========================================= */
+
+.calendario.vista-semanal .dia {
+    min-height: 85px;
+    height: 85px;
+    padding: 7px;
+}

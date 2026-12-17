@@ -1,0 +1,391 @@
+.zona-derecha-barra {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    justify-self: end;
+    white-space: nowrap;
+}
+
+/* --- RELOJ INTEGRADO (sin caja que parezca sobrar) --- */
+.reloj-bdn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    line-height: 1.15;
+    user-select: none;
+}
+
+.reloj-hora {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: var(--texto-oscuro);
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.reloj-hora::before {
+    content: "\F293"; /* bi-clock */
+    font-family: "bootstrap-icons";
+    font-size: 0.85rem;
+    color: var(--dorado);
+    font-weight: 400;
+}
+
+.reloj-fecha {
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--texto-secundario);
+    text-transform: none; /* evita "14 De Diciembre De 2026" */
+    letter-spacing: 0.2px;
+}
+
+/* --- SEPARADOR --- */
+.separador-barra {
+    width: 1px;
+    height: 34px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--borde),
+        transparent
+    );
+    flex-shrink: 0;
+}
+
+/* --- PLACA DE MARCA CON PROTAGONISMO --- */
+.marca-bdn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px 8px 10px;
+    background: linear-gradient(135deg, #FEFAF3 0%, #F3E9DC 100%);
+    border: 1px solid rgba(198, 168, 105, 0.45);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(175, 141, 106, 0.14);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.marca-bdn:hover {
+    box-shadow: 0 6px 16px rgba(175, 141, 106, 0.22);
+    transform: translateY(-1px);
+}
+
+.logo-superior {
+    width: auto;
+    height: 68px;          /* antes era 80x80 en un recuadro raro; ahora manda la proporción */
+    max-width: 115px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 1px 2px rgba(128, 100, 72, 0.25));
+    transform: scale(1.3);
+    transform-origin: center;
+}
+
+.marca-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    line-height: 1.1;
+}
+
+.marca-nombre {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: var(--dorado-hover);
+}
+
+.marca-subtitulo {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--texto-secundario);
+    text-transform: uppercase;
+}
+
+/* menu lateral */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background-color: var(--bg-crema);
+    position: relative;
+    z-index: 1001;
+}
+
+.logo {
+    max-width: 5rem;
+    height: auto;
+    
+}
+
+.abrir-menu {
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    color: var(--dorado-elegante);
+    cursor: pointer;
+    display: block;
+}
+
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: auto;
+    width: 300px;
+    max-width: 85vw;
+    height: 100vh;
+    height: 100dvh;
+    background-color: var(--bg-crema);
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.4s ease, visibility 0.4s ease;
+    z-index: 1002;
+}
+
+.nav.nav-visible {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.cerrar-menu {
+    margin-left: auto;
+    margin-right: 0;
+    margin-bottom: 30px;
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    color: var(--dorado-elegante);
+    cursor: pointer;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.cerrar-menu:hover {
+    transform: scale(1.1);
+}
+
+.nav-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.nav-list li {
+    width: 100%;
+}
+
+.nav-list li a {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #5c5349;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.nav-list li a:hover {
+    background-color: rgba(198, 168, 105, 0.15);
+    color: var(--dorado-elegante);
+    padding-left: 30px;
+}
+
+.nav-list li a:focus-visible,
+.abrir-menu:focus-visible,
+.cerrar-menu:focus-visible {
+    outline: 2px solid var(--dorado-elegante);
+    outline-offset: 3px;
+}
+
+/* cerrar sesion en el menu */
+.sidebar-cierre {
+    margin-top: auto;
+    padding: 20px;
+    border-top: 1px solid #EBE6DF;
+}
+
+.sidebar-cierre a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #7A7A7A;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.sidebar-cierre a i {
+    font-size: 1.2rem;
+}
+
+.sidebar-cierre a:hover {
+    color: #C6A869;
+}
+
+/* barra superior */
+.barra-superior {
+    width: 100%;
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.8rem 2rem;
+    background-color: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+    position: relative;
+    z-index: 10;
+}
+
+
+.buscador-admin {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    max-width: 500px;
+    padding: 11px 16px;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    color: var(--dorado);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.buscador-admin:focus-within {
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 3px rgba(175, 141, 106, 0.12);
+}
+
+.buscador-admin i {
+    font-size: 17px;
+}
+
+.buscador-admin input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--texto-oscuro);
+}
+
+.buscador-admin input::placeholder {
+    color: #A39A8E;
+}
+
+/* RESULTADOS DEL BUSCADOR */
+
+.resultados-busqueda-admin {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(41, 39, 35, 0.12);
+    z-index: 1000;
+    padding: 7px;
+}
+
+.resultados-busqueda-admin.resultados-visibles {
+    display: block;
+}
+
+.resultado-busqueda {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.resultado-busqueda:hover {
+    background: var(--bg-crema);
+}
+
+.informacion-resultado {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+}
+
+.informacion-resultado strong {
+    font-size: 0.85rem;
+    color: var(--texto-oscuro);
+}
+
+.informacion-resultado small {
+    font-size: 0.76rem;
+    color: var(--texto-secundario);
+}
+
+.informacion-resultado small:last-child {
+    color: #8A6848;
+    font-weight: 600;
+}
+
+.resultado-busqueda > i {
+    flex-shrink: 0;
+    color: var(--dorado);
+    font-size: 1rem;
+}
+
+.sin-resultados-busqueda,
+.aviso-resultados {
+    padding: 10px;
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--texto-secundario);
+    text-align: center;
+}
+
+.aviso-resultados {
+    margin-top: 5px;
+    border-top: 1px solid var(--borde);
+}

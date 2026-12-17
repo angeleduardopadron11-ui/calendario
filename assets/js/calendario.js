@@ -492,126 +492,108 @@ vistaSemanal.addEventListener("click", () => {
     cambiarVista("semanal");
 });
 
-//ventana modal para el "ver más"
+
+// =========================================
+// MOSTRAR INDICADORES Y ABRIR VENTANAS MODALES
+// =========================================
+
 function mostrarEventos(casilla, fecha) {
 
     const fechaBuscada = fechaClave(fecha);
 
-    
-const eventosDelDia = obtenerEventosCalendario().filter(evento => {
+    // Obtener los eventos correspondientes al día
+    const eventosDelDia = obtenerEventosCalendario().filter(evento => {
 
-    // No mostrar reservas canceladas
-    if (evento.estado === "Cancelada") {
-        return false;
-    }
+        // Excluir reservas canceladas
+        if (evento.tipo === "reserva" && evento.estado === "Cancelada") {
+            return false;
+        }
 
-    // Comprobar si la fecha está dentro de la estadía
-    if (evento.tipo === "reserva") {
+        // Comprobar si la fecha pertenece a una reserva
+        if (evento.tipo === "reserva") {
 
-        const entrada = convertirFecha(evento.entrada);
-        const salida = convertirFecha(evento.salida);
+            const entrada = convertirFecha(evento.entrada);
+            const salida = convertirFecha(evento.salida);
 
-        const fechaActual = new Date(
-            fecha.getFullYear(),
-            fecha.getMonth(),
-            fecha.getDate()
-        );
+            const fechaActual = new Date(
+                fecha.getFullYear(),
+                fecha.getMonth(),
+                fecha.getDate()
+            );
 
-        return fechaActual >= entrada && fechaActual <= salida;
-    }
+            return fechaActual >= entrada && fechaActual <= salida;
+        }
 
-    // Las limpiezas aparecen en su fecha asignada
-    return evento.fecha === fechaBuscada;
-
-});
-
-
-    const contenedor = document.createElement("div");
-    contenedor.classList.add("dia-eventos");
-
-    // Mostramos solamente los primeros 3 eventos
-    const eventosVisibles = eventosDelDia.slice(0, 3);
-
-    eventosVisibles.forEach(evento => {
-
-        const elemento = document.createElement("div");
-
-        elemento.classList.add("evento");
-        elemento.classList.add(`evento-${evento.tipo}`);
-
-        const titulo = document.createElement("strong");
-
-        titulo.textContent =
-            evento.tipo === "reserva" ? "Reserva" : "Limpieza";
-
-        // INMUEBLE
-const propiedad = document.createElement("small");
-
-if (evento.tipo === "reserva") {
-
-    propiedad.textContent =
-        `${evento.inmueble.nombre} - ${evento.inmueble.numero}`;
-
-} else {
-
-    propiedad.textContent = evento.inmueble.nombre;
-
-}
-
-// UBICACIÓN
-elemento.appendChild(titulo);
-elemento.appendChild(propiedad);
-
-if (evento.tipo === "reserva") {
-
-    const ubicacion = document.createElement("small");
-
-    ubicacion.textContent = evento.inmueble.ubicacion;
-
-    elemento.appendChild(ubicacion);
-
-}
-
-// HORARIO
-const hora = document.createElement("small");
-
-hora.textContent = evento.hora;
-
-elemento.appendChild(hora);
-
-        elemento.style.cursor = "pointer";
-
-        elemento.addEventListener("click", () => {
-            abrirModal(evento);
-        });
-
-        contenedor.appendChild(elemento);
+        // Comprobar la fecha de las limpiezas
+        return evento.fecha === fechaBuscada;
 
     });
 
-    // Comprobamos si existen más de 3 eventos
-    if (eventosDelDia.length > 3) {
-
-        const botonVerMas = document.createElement("button");
-
-        botonVerMas.type = "button";
-
-        botonVerMas.classList.add("ver-mas-eventos");
-
-        botonVerMas.textContent =
-            `+ ${eventosDelDia.length - 3} eventos más`;
-
-        botonVerMas.addEventListener("click", () => {
-            abrirListaEventos(fecha, eventosDelDia);
-        });
-
-        contenedor.appendChild(botonVerMas);
-
+    // Si no hay eventos, dejar la casilla vacía
+    if (eventosDelDia.length === 0) {
+        return;
     }
+
+    // Crear contenedor de indicadores
+    const contenedor = document.createElement("div");
+    contenedor.classList.add("dia-eventos");
+
+    // Crear un círculo por cada evento
+    eventosDelDia.forEach(evento => {
+
+        const indicador = document.createElement("span");
+
+        indicador.classList.add(
+            "indicador-evento",
+            `indicador-${evento.tipo}`
+        );
+
+        contenedor.appendChild(indicador);
+
+    });
 
     casilla.appendChild(contenedor);
 
+    // Permitir seleccionar el día
+    casilla.classList.add("dia-con-eventos");
+
+    casilla.setAttribute("role", "button");
+    casilla.setAttribute("tabindex", "0");
+
+    // Abrir la ventana modal
+    function abrirEventosDelDia() {
+
+        if (eventosDelDia.length === 1) {
+
+            abrirModal(eventosDelDia[0]);
+
+        } else {
+
+            abrirListaEventos(fecha, eventosDelDia);
+
+        }
+
+    }
+
+    casilla.addEventListener("click", abrirEventosDelDia);
+
+    // Accesibilidad mediante teclado
+    casilla.addEventListener("keydown", eventoTeclado => {
+
+        if (
+            eventoTeclado.key === "Enter" ||
+            eventoTeclado.key === " "
+        ) {
+
+            eventoTeclado.preventDefault();
+            abrirEventosDelDia();
+
+        }
+
+    });
+
 }
+
 
 // GENERAR CALENDARIO INICIAL
 generarCalendario();

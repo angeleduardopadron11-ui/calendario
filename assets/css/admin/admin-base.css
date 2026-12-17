@@ -1,0 +1,26 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-crema: #FEFAF3;
+    --dorado: #AF8D6A;
+    --dorado-elegante: #C6A869;
+    --dorado-hover: #806448;
+    --texto-oscuro: #292723;
+    --texto-secundario: #696259;
+    --blanco: #FFFFFF;
+    --borde: #E5DED3;
+    --fondo-suave: #F3E9DC;
+    --sombra: 0 3px 12px rgba(41, 39, 35, 0.06);
+}
+
+body {
+    font-family: sans-serif;
+    background-color: #FEFAF3;
+    color: var(--texto-oscuro);
+    min-height: 100vh;
+    overflow-y: hidden;
+}

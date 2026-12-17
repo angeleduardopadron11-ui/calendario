@@ -7,7 +7,7 @@ export function iniciarReloj() {
 
     function actualizar() {
         const ahora = new Date();
-
+            
         // Hora 24h: HH:MM:SS
         horaEl.textContent = ahora.toLocaleTimeString("es-ES", {
             hour: "2-digit",
