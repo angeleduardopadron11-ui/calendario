@@ -14,7 +14,7 @@ body {
     background-color: var(--bg-crema); 
     margin: 0; 
     padding: 0; 
-    color: var(--texto-oscuro);
+    color: #7A7A7A;
     -webkit-font-smoothing: antialiased; 
 }
 
@@ -131,7 +131,7 @@ p.subtitulo {
 }
 
 .footer-bdn {
-    flex-shrink: 0; text-align: center; color: #7A7A7A; font-size: 0.75rem;
+    flex-shrink: 0; text-align: center; color: #2C2C2C; font-size: 0.75rem;
     padding: 10px; background: transparent; border-top: 1px solid rgba(198, 168, 105, 0.2);
 }
 
