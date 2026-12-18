@@ -20,82 +20,108 @@
 </head>
 <body>
 
-    <!-- ENCABEZADO -->
-    <header class="header-top">
+    <header class="barra-superior">
+
+    <!-- Botón abrir menú -->
+    <button id="abrir" class="abrir-menu" type="button">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <!-- ZONA DERECHA: RELOJ + MARCA -->
+    <div class="zona-derecha-barra">
+
+        <!-- Reloj -->
+        <div class="reloj-bdn" id="reloj-bdn" aria-label="Fecha y hora actual">
+            <span class="reloj-hora" id="reloj-hora">--:--:--</span>
+            <span class="reloj-fecha" id="reloj-fecha">Cargando fecha...</span>
+        </div>
+
+        <!-- Separador -->
+        <span class="separador-barra" aria-hidden="true"></span>
+
+        <!-- Marca -->
+        <div class="marca-bdn">
+            <img
+                class="logo-superior"
+                src="assets/img/logo.png"
+                alt="BDN Apartments"
+            >
+
+            <div class="marca-texto">
+                <span class="marca-nombre">BDN APARTMENTS</span>
+                <span class="marca-subtitulo">Gestión de Limpiezas</span>
+            </div>
+        </div>
+
+    </div>
+
+</header>
+
 
         
-        <button id="abrir" class="abrir-menu">
-            <i class="bi bi-list"></i>
-        </button>
-        
-        <img
-            class="logo"
-            src="assets/img/logo.png"
-            alt="BDN Apartments"
-        >
+        <!-- Fondo oscuro del menú -->
+        <div class="overlay-menu" id="overlay-menu"></div>
 
-        
-
-    </header>
-
-
-        <!-- menu lateral -->
+        <!-- Menú lateral -->
         <aside class="sidebar" id="sidebar">
 
             <nav class="nav" id="nav">
 
-                <!-- Botón cerrar menú -->
-                <button class="cerrar-menu" id="cerrar" type="button">
-                    <i class="bi bi-x-circle-fill"></i>
-                </button>
+        <!-- Botón cerrar menú -->
+        <button class="cerrar-menu" id="cerrar" type="button">
+            <i class="bi bi-x-circle-fill"></i>
+        </button>
 
-                <!-- Enlaces -->
-                <ul class="nav-list">
+        <!-- Enlaces -->
+        <ul class="nav-list">
 
-                    <li>
-                        <a href="perfil.html">
-                            <i class="bi bi-person"></i>
-                            <span>Perfil</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="inmueble.html">
-                            <i class="bi bi-building"></i>
-                            <span>Inmuebles</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="admin.html">
-                            <i class="bi bi-calendar"></i>
-                            <span>Panel</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="limpieza.html">
-                            <i class="bi bi-brush"></i>
-                            <span>Limpieza</span>
-                        </a>
-                    </li>
-
-                </ul>
-                    <!-- Cerrar sesión -->
-            <div class="sidebar-cierre">
-                <a href="rol.html">
-                    <i class="bi bi-box-arrow-right"></i>
-                    <span>Cerrar sesión</span>
+            <li>
+                <a href="perfil.html">
+                    <i class="bi bi-person"></i>
+                    <span>Perfil</span>
                 </a>
-            </div>
-            </nav>
+            </li>
 
-        </aside>
+            <li>
+                <a href="inmueble.html">
+                    <i class="bi bi-building"></i>
+                    <span>Inmuebles</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="admin.html">
+                    <i class="bi bi-calendar"></i>
+                    <span>Panel</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="limpieza.html">
+                    <i class="bi bi-brush"></i>
+                    <span>Limpieza</span>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- Cerrar sesión -->
+        <div class="sidebar-cierre">
+            <a href="rol.html">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Cerrar sesión</span>
+            </a>
+        </div>
+
+    </nav>
+
+</aside>
+
 
     <!-- CONTENIDO PRINCIPAL -->
     <main class="contenedor-limpiezas">
 
-        <!-- ENCABEZADO DE LA PÁGINA -->
+        <!-- ENCABEZADO DE LA PÁGINA 
         <header class="encabezado-pagina">
 
             <h1>Gestión de Limpiezas</h1>
@@ -103,7 +129,7 @@
             <p>
                 Administra las limpiezas programadas de los inmuebles
                 de BDN Apartments.
-            </p>
+            </p> -->
 
         </header>
 

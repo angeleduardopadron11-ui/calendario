@@ -1,8 +1,4 @@
-
-/* =========================================
-   1. ESTILOS GENERALES
-========================================= */
-
+/* estilos generales */
 * {
     margin: 0;
     padding: 0;
@@ -17,24 +13,19 @@ body {
         #FEFAF3;
     color: #292723;
     font-family: Arial, sans-serif;
+    overflow-y: hidden;
 }
 
-/* =========================================
-   2. CONTENEDOR PRINCIPAL
-========================================= */
-
+/* contenedor principal */
 .contenedor-perfil {
-    width: 90%;
-    max-width: 900px;
-    margin: 35px auto;
+    width: 92%;
+    max-width: 1050px;
+    margin: 20px auto;
 }
 
-/* =========================================
-   3. ENCABEZADO
-========================================= */
-
+/* encabezado */
 .encabezado {
-    margin-bottom: 25px;
+    margin-bottom: 16px;
 }
 
 .volver {
@@ -43,9 +34,9 @@ body {
     gap: 8px;
     color: #806448;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
-    margin-bottom: 22px;
+    margin-bottom: 10px;
     transition: 0.3s;
 }
 
@@ -55,55 +46,62 @@ body {
 }
 
 .encabezado h1 {
-    font-size: 30px;
-    margin-bottom: 8px;
+    font-size: 27px;
+    margin-bottom: 5px;
     color: #C6A869;
 }
 
 .encabezado p {
     color: #C6A869;
-    font-size: 14px;
+    font-size: 13px;
 }
 
-/* =========================================
-   4. TARJETA DEL PERFIL
-========================================= */
-
+/* tarjeta de perfil */
 .tarjeta-perfil {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    column-gap: 30px;
+    row-gap: 12px;
+
     background: #FFFFFF;
-    padding: 35px 40px;
+    padding: 25px 30px;
     border: 1px solid #EEE6DD;
-    border-radius: 20px;
+    border-radius: 18px;
     box-shadow: 0 8px 25px rgba(41, 39, 35, 0.07);
+    align-items: start;
 }
 
-/* =========================================
-   5. FOTO DE PERFIL
-========================================= */
-
+/* foto de perfil */
 .foto-perfil {
+    grid-column: 1;
+    grid-row: 1;
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-bottom: 28px;
-    margin-bottom: 30px;
-    border-bottom: 1px solid #F0EAE2;
+    justify-content: center;
+
+    padding: 15px 18px 15px 0;
+    border-right: 1px solid #F0EAE2;
+    min-height: 100%;
 }
 
 .avatar {
-    width: 115px;
-    height: 115px;
+    width: 105px;
+    height: 105px;
     background: linear-gradient(145deg, #F5EDE3, #EADCCB);
     border: 5px solid #FFFFFF;
     border-radius: 50%;
     box-shadow: 0 4px 15px rgba(41, 39, 35, 0.12);
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     color: #AF8D6A;
-    font-size: 50px;
+    font-size: 45px;
     overflow: hidden;
-    margin-bottom: 13px;
+    margin-bottom: 12px;
 }
 
 .avatar img {
@@ -117,15 +115,18 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 10px 17px;
+    gap: 7px;
+    padding: 9px 12px;
+
     background: #F1E8DD;
     color: #806448;
     border-radius: 9px;
-    font-size: 12px;
+
+    font-size: 11px;
     font-weight: 600;
     cursor: pointer;
     transition: 0.3s;
+    white-space: nowrap;
 }
 
 .btn-foto:hover {
@@ -134,57 +135,61 @@ body {
 }
 
 .foto-perfil p {
-    font-size: 12px;
+    font-size: 11px;
     color: #999087;
-    margin-top: 10px;
+    margin-top: 9px;
+    text-align: center;
 }
 
-/* informacion personal */
+/* información personal */
 .informacion-perfil {
-    margin-bottom: 25px;
-}
+    grid-column: 2;
+    grid-row: 1;
 
-.informacion-perfil h2 {
-    font-size: 19px;
-    color: #806448;
-    margin-bottom: 23px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #EEE6DD;
-}
-
-/* distribucion de campos */
-.informacion-perfil {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 22px;
+    column-gap: 18px;
     row-gap: 0;
+
+    margin-bottom: 0;
+    min-width: 0;
 }
 
 .informacion-perfil h2 {
     grid-column: 1 / -1;
+
+    font-size: 18px;
+    color: #806448;
+    margin-bottom: 16px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #EEE6DD;
 }
 
+/* campos */
 .campo {
-    margin-bottom: 20px;
+    margin-bottom: 14px;
     min-width: 0;
 }
 
 .campo label {
     display: block;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
-    margin-bottom: 9px;
+    margin-bottom: 7px;
     color: #514B44;
 }
 
 .campo input {
     width: 100%;
-    padding: 13px 14px;
+    padding: 11px 12px;
+
     border: 1px solid #E5DDD3;
-    border-radius: 9px;
+    border-radius: 8px;
+
     background: #FEFAF3;
     color: #514B44;
-    font-size: 13px;
+
+    font-size: 12px;
     outline: none;
     transition: 0.3s;
 }
@@ -213,24 +218,29 @@ body {
 .campo label i {
     color: #AF8D6A;
     margin-right: 6px;
-    font-size: 14px;
+    font-size: 13px;
 }
 
-/* acciones */
+/* boton de guardar */
 .acciones-perfil {
+    grid-column: 1 / -1;
+
     display: flex;
     justify-content: center;
-    margin-top: 15px;
-    padding-top: 25px;
+
+    margin-top: 5px;
+    padding-top: 15px;
     border-top: 1px solid #F0EAE2;
 }
 
 .acciones-perfil button {
     min-width: 190px;
-    padding: 13px 22px;
+    padding: 11px 22px;
+
     border: none;
     border-radius: 9px;
-    font-size: 13px;
+
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     transition: 0.3s;
@@ -252,27 +262,58 @@ body {
     transform: translateY(0);
 }
 
-/* responsive */
-@media (max-width: 650px) {
+/* perfil responsive */
+@media (max-width: 700px) {
 
     .contenedor-perfil {
         width: 92%;
-        margin: 25px auto;
+        margin: 18px auto;
     }
 
     .tarjeta-perfil {
-        padding: 25px 20px;
+        grid-template-columns: 1fr;
+        padding: 22px 18px;
+        row-gap: 20px;
+    }
+
+    .foto-perfil {
+        grid-column: 1;
+        grid-row: auto;
+
+        border-right: none;
+        border-bottom: 1px solid #F0EAE2;
+        padding: 0 0 18px;
+        min-height: auto;
     }
 
     .informacion-perfil {
+        grid-column: 1;
+        grid-row: auto;
         grid-template-columns: 1fr;
     }
 
-    .encabezado h1 {
-        font-size: 25px;
+    .acciones-perfil {
+        grid-column: 1;
     }
 
     .acciones-perfil button {
         width: 100%;
     }
+}
+
+@media (max-width: 380px) {
+
+    .encabezado h1 {
+        font-size: 23px;
+    }
+
+    .tarjeta-perfil {
+        padding: 18px 14px;
+    }
+}
+
+/* footer */
+.footer-bdn {
+    flex-shrink: 0; text-align: center; color: #7A7A7A; font-size: 0.75rem;
+    padding: 10px; background: transparent; border-top: 1px solid rgba(198, 168, 105, 0.2);
 }

@@ -123,7 +123,7 @@ header {
     padding: 1rem;
     background-color: var(--bg-crema);
     position: relative;
-    z-index: 1001;
+    z-index: 10;
 }
 
 .logo {
@@ -260,11 +260,13 @@ header {
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 0.8rem 2rem;
+    padding: 0.8rem 5rem;
     background-color: var(--blanco);
     border-bottom: 1px solid var(--borde);
     position: relative;
     z-index: 10;
+    border: 1px solid #292723;
+    border-bottom: 1px solid rgba(128, 100, 72, 0.18);
 }
 
 
@@ -388,4 +390,92 @@ header {
 .aviso-resultados {
     margin-top: 5px;
     border-top: 1px solid var(--borde);
+}
+
+/* fondo oscuro del menu */
+
+.overlay-menu {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(83, 74, 55, 0.48);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+
+    z-index: 1001;
+}
+
+/* Fondo visible cuando el menú está abierto */
+
+.overlay-menu.overlay-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* AJUSTES DEL LOGO EN LIMPIEZAS */
+
+.barra-superior {
+    padding: 0.8rem 1.5rem;
+    box-sizing: border-box;
+    gap: 1rem;
+}
+
+.zona-derecha-barra {
+    gap: 12px;
+    min-width: 0;
+}
+
+.marca-bdn {
+    padding: 8px 14px;
+    box-sizing: border-box;
+    gap: 10px;
+    max-width: 300px;
+}
+
+.logo-superior {
+    height: 52px;
+    max-width: 90px;
+    width: auto;
+    transform: none;
+    flex-shrink: 0;
+}
+
+.marca-texto {
+    min-width: 0;
+}
+
+/* AJUSTES DEL LOGO EN INMUEBLES */
+
+.barra-superior {
+    padding: 0.8rem 1.5rem;
+    box-sizing: border-box;
+    gap: 1rem;
+}
+
+.zona-derecha-barra {
+    gap: 12px;
+    min-width: 0;
+}
+
+.marca-bdn {
+    padding: 8px 14px;
+    box-sizing: border-box;
+    gap: 10px;
+    max-width: 300px;
+}
+
+.logo-superior {
+    height: 52px;
+    max-width: 90px;
+    width: auto;
+    transform: none;
+    flex-shrink: 0;
+}
+
+.marca-texto {
+    min-width: 0;
 }

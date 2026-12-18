@@ -13,6 +13,44 @@ import {
 // INICIAR MENÚ
 iniciarMenu();
 
+// INICIAR RELOJ DE LA BARRA SUPERIOR
+
+function iniciarReloj() {
+
+    const hora = document.querySelector("#reloj-hora");
+    const fecha = document.querySelector("#reloj-fecha");
+
+    if (!hora || !fecha) return;
+
+    function actualizarReloj() {
+
+        const ahora = new Date();
+
+        hora.textContent = ahora.toLocaleTimeString("es-ES", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false
+        });
+
+        fecha.textContent = ahora.toLocaleDateString("es-ES", {
+            weekday: "long",
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        });
+
+    }
+
+    actualizarReloj();
+
+    setInterval(actualizarReloj, 1000);
+
+}
+
+// EJECUTAR RELOJ
+iniciarReloj();
+
 // OBTENER LIMPIEZAS GUARDADAS
 let limpiezas = obtenerLimpiezas();
 

@@ -16,9 +16,13 @@
 </head>
 <body>
 
-    <!-- MENÚ HAMBURGUESA UNIFICADO -->
-    <aside class="sidebar" id="sidebar">
-        <nav class="nav" id="nav">
+        <!-- Fondo oscuro del menú -->
+        <div class="overlay-menu" id="overlay-menu"></div>
+
+        <!-- Menú lateral -->
+        <aside class="sidebar" id="sidebar">
+
+            <nav class="nav" id="nav">
             <!-- Botón cerrar menú -->
             <button class="cerrar-menu" id="cerrar" type="button">
                 <i class="bi bi-x-circle-fill"></i>
@@ -37,10 +41,43 @@
         </nav>
     </aside>
 
-    <header>
-        <button id="abrir" class="abrir-menu"><i class="bi bi-list"></i></button>
-        <img class="logo" src="assets/img/logo.png" alt="logo">
-    </header>
+    <header class="barra-superior">
+
+    <!-- Botón abrir menú -->
+    <button id="abrir" class="abrir-menu" type="button">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <!-- ZONA DERECHA: RELOJ + MARCA -->
+    <div class="zona-derecha-barra">
+
+        <!-- Reloj -->
+        <div class="reloj-bdn" id="reloj-bdn" aria-label="Fecha y hora actual">
+            <span class="reloj-hora" id="reloj-hora">--:--:--</span>
+            <span class="reloj-fecha" id="reloj-fecha">Cargando fecha...</span>
+        </div>
+
+        <!-- Separador -->
+        <span class="separador-barra" aria-hidden="true"></span>
+
+        <!-- Marca -->
+        <div class="marca-bdn">
+            <img
+                class="logo-superior"
+                src="assets/img/logo.png"
+                alt="BDN Apartments"
+            >
+
+            <div class="marca-texto">
+                <span class="marca-nombre">BDN APARTMENTS</span>
+                <span class="marca-subtitulo">Gestión de inmuebles</span>
+            </div>
+        </div>
+
+    </div>
+
+</header>
+
 
     <!-- CONTENIDO PRINCIPAL -->
     <div class="container">

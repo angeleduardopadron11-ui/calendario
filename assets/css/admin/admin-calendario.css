@@ -162,10 +162,6 @@
 
 
 
-/* =========================================
-   CALENDARIO COMPACTO CON INDICADORES
-========================================= */
-
 /* Casillas del calendario mensual */
 .calendario .dia {
     min-height: 58px;
@@ -246,10 +242,8 @@
     z-index: 2;
 }
 
-/* =========================================
-   VISTA SEMANAL COMPACTA
-========================================= */
 
+/* vista semanal compacta */
 .calendario.vista-semanal .dia {
     min-height: 85px;
     height: 85px;
