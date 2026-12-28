@@ -1,158 +1,511 @@
-body {
+/* =========================================
+   RESET Y BASE
+========================================= */
+
+* {
     margin: 0;
     padding: 0;
-    font-family: 'Montserrat', sans-serif;
-    background-image: url('../img/fondo-rol.jpg'); 
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    height: 100vh;
-    overflow: hidden; 
-}
-
-.header-logo {
-    position: absolute; 
-    top: 30px;          
-    right: 40px;        
-    z-index: 999; /* Nos aseguramos de que esté por encima de absolutamente todo */
-    padding: 10px 15px; /* Un poco de espacio alrededor del logo */
-}
-
-.header-logo img {
-    height: 160px;       
-    width: auto;        
-    display: block; /* Evita espacios en blanco extraños debajo de la imagen */
-}
-
-.header-logo img:hover {
-    transform: scale(1.05); 
-}
-
-
-.capa-opaca {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background-color: #777a;
-    z-index: 1; 
-}
-
-
-.contenedor-principal {
-    position: relative; /* Para que esté por encima de la capa opaca */
-    z-index: 2; /* Por encima de la capa opaca */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    padding: 20px;
     box-sizing: border-box;
 }
 
+html,
+body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden; /* Sin scroll */
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #FFFFFF;
+    background-color: #141310;
+    position: relative;
+}
+
+/* =========================================
+   VIDEO DE FONDO + CAPA OSCURA
+========================================= */
+
+.video-fondo {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.capa-opaca {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 42%, rgba(30, 26, 20, 0.32) 0%, rgba(16, 14, 11, 0.78) 100%),
+        linear-gradient(180deg, rgba(16, 14, 11, 0.55) 0%, rgba(16, 14, 11, 0.35) 45%, rgba(14, 12, 10, 0.88) 100%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* =========================================
+   LOGO DESTACADO
+========================================= */
+
+.header-logo {
+    position: fixed;
+    top: clamp(14px, 2.2vh, 26px);
+    right: clamp(16px, 2.8vw, 36px);
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 6px 16px 6px 10px;
+
+    background: linear-gradient(135deg, rgba(254, 250, 243, 0.96) 0%, rgba(243, 233, 220, 0.92) 100%);
+    border: 1px solid rgba(198, 168, 105, 0.7);
+    border-radius: 14px;
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    overflow: visible; /* Que nunca recorte el logo */
+}
+
+.header-logo img {
+    height: 76px;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    margin: -10px -6px; /* Compensa margen transparente del PNG sin cortarlo */
+    transform: scale(1.12);
+    transform-origin: center;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 1px 2px rgba(128, 100, 72, 0.25));
+}
+
+.header-logo:hover img {
+    transform: scale(1.18);
+}
+
+.logo-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.logo-nombre {
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    color: #806448;
+}
+
+.logo-subtitulo {
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: #696259;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.contenedor-principal {
+    position: relative;
+    z-index: 2;
+
+    height: 100dvh;
+    max-height: 100dvh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding:
+        clamp(64px, 9vh, 92px)
+        clamp(16px, 3vw, 40px)
+        clamp(44px, 6vh, 58px);
+
+    overflow: hidden;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
 .encabezado {
     text-align: center;
-    margin-bottom: 50px;
+    margin-bottom: clamp(22px, 4vh, 42px);
+    max-width: 760px;
 }
 
 .encabezado h1 {
-    font-family: 'Playfair Display', serif; 
-    color: #C6A869;
-    font-size: 3rem;
-    margin: 0 0 10px 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    line-height: 1.15;
+    margin-bottom: 8px;
+
+    background: linear-gradient(135deg, #FBF0D2 0%, #D6B57A 55%, #AF8D6A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
 }
 
 .encabezado p {
-    color: #ddd;
-    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: clamp(0.92rem, 1.25vw, 1.12rem);
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
+/* =========================================
+   GRID DE ROLES
+========================================= */
 
 .grid-roles {
-    display: flex;
-    gap: 30px;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2.4vw, 30px);
+    width: min(1040px, 100%);
+    align-items: stretch;
 }
 
+/* =========================================
+   TARJETAS DE ROL
+========================================= */
+
 .tarjeta-rol {
-    background: rgba(255, 255, 255, 0.9); 
-    backdrop-filter: blur(10px); 
-    border: 1px solid rgba(198, 168, 105, 0.3);
-    border-radius: 12px;
-    padding: 40px 30px;
-    width: 250px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
+
+    padding: clamp(24px, 3.6vh, 36px) clamp(18px, 2vw, 26px);
+
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.94) 0%,
+        rgba(250, 245, 237, 0.90) 100%
+    );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(198, 168, 105, 0.48);
+    border-radius: 18px;
+
     text-decoration: none;
-    color: #2C2C2C;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    color: #292723;
+
+    box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+    overflow: hidden;
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+/* Línea dorada superior */
+.tarjeta-rol::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #AF8D6A, #E7CE9B, #C6A869);
+    opacity: 0.9;
+    transition: height 0.3s ease;
 }
 
 .tarjeta-rol:hover {
-    transform: translateY(-15px) scale(1.05); 
-    box-shadow: 0 20px 40px rgba(198, 168, 105, 0.2);
+    transform: translateY(-8px) scale(1.02);
     border-color: #C6A869;
+    box-shadow:
+        0 22px 44px rgba(0, 0, 0, 0.34),
+        0 0 0 3px rgba(198, 168, 105, 0.22);
 }
 
+.tarjeta-rol:hover::before {
+    height: 6px;
+}
+
+/* Icono */
 .icono-rol {
-    font-size: 3rem;
-    color: #C6A869;
-    margin-bottom: 20px;
+    width: clamp(58px, 7.2vh, 72px);
+    height: clamp(58px, 7.2vh, 72px);
+    border-radius: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #FEFAF3 0%, #F1E3CE 100%);
+    border: 1px solid rgba(198, 168, 105, 0.45);
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.85);
+
+    color: #AF8D6A;
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+    margin-bottom: clamp(12px, 2vh, 18px);
+
+    transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease;
 }
 
-.tarjeta-rol h2 {
-    margin: 0 0 10px 0;
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
+.tarjeta-rol:hover .icono-rol {
+    transform: scale(1.08);
+    background: linear-gradient(135deg, #C6A869 0%, #AF8D6A 100%);
+    color: #FFFFFF;
 }
 
-.tarjeta-rol p {
-    margin: 0;
-    color: #7A7A7A;
-    font-size: 0.9rem;
+/* Texto */
+.contenido-rol {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
+.contenido-rol h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.2rem, 1.65vw, 1.5rem);
+    font-weight: 700;
+    color: #292723;
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+
+.contenido-rol p {
+    color: #6B6358;
+    font-size: clamp(0.82rem, 1vw, 0.92rem);
+    font-weight: 500;
+    margin-bottom: clamp(14px, 2.2vh, 20px);
+}
+
+/* Botón / CTA inferior */
+.cta-rol {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 8px 16px;
+    border-radius: 999px;
+
+    background: rgba(198, 168, 105, 0.14);
+    border: 1px solid rgba(198, 168, 105, 0.36);
+
+    color: #806448;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+
+    transition: all 0.3s ease;
+}
+
+.tarjeta-rol:hover .cta-rol {
+    background: #AF8D6A;
+    border-color: #AF8D6A;
+    color: #FFFFFF;
+    transform: translateX(2px);
+}
+
+/* =========================================
+   FOOTER DESTACADO
+========================================= */
 
 .footer-bdn {
-    position: absolute; /* O fixed si quieres que siempre esté visible */
-    bottom: 20px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
     width: 100%;
+    z-index: 20;
+
+    padding: 12px 16px 10px;
     text-align: center;
-    color: #1f1f1f;
+
+    background: linear-gradient(
+        to top,
+        rgba(12, 11, 9, 0.92) 0%,
+        rgba(12, 11, 9, 0.55) 65%,
+        transparent 100%
+    );
+
+    color: #F3E9DC;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.85rem;
-    z-index: 10;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.35px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
 }
 
+.footer-bdn p {
+    margin: 0;
+}
+
+/* =========================================
+   ANIMACIONES
+========================================= */
 
 @keyframes subirYAparecer {
     0% {
         opacity: 0;
-        transform: translateY(40px); 
+        transform: translateY(28px);
     }
     100% {
         opacity: 1;
-        transform: translateY(0); 
-    }
-}
-
-/* Adaptación para celulares */
-@media (max-width: 768px) {
-    .header-logo {
-        top: 20px;
-        right: 20px;
-    }
-    .header-logo img {
-        height: 40px;
+        transform: translateY(0);
     }
 }
 
 .animar-arriba {
-    opacity: 0; 
-    animation: subirYAparecer 0.8s ease-out forwards;
+    opacity: 0;
+    animation: subirYAparecer 0.75s ease-out forwards;
 }
 
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.30s; }
+.delay-3 { animation-delay: 0.45s; }
 
-.delay-1 { animation-delay: 0.2s; }
-.delay-2 { animation-delay: 0.4s; }
-.delay-3 { animation-delay: 0.6s; }
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+/* Pantallas medianas / tablets y móviles */
+@media (max-width: 860px) {
+    .header-logo {
+        top: 12px;
+        right: 14px;
+        padding: 5px 10px 5px 6px;
+        gap: 8px;
+    }
+
+    .header-logo img {
+        height: 52px;
+        max-width: 95px;
+        margin: -6px -4px;
+        transform: scale(1.08);
+    }
+
+    .logo-texto {
+        display: none;
+    }
+
+    .contenedor-principal {
+        padding: 68px 18px 46px;
+    }
+
+    .grid-roles {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        max-width: 460px;
+    }
+
+    /* Tarjetas horizontales compactas para que quepan sin scroll */
+    .tarjeta-rol {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        justify-content: flex-start;
+        padding: 14px 16px;
+        gap: 14px;
+        border-radius: 14px;
+    }
+
+    .icono-rol {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        font-size: 1.35rem;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .contenido-rol {
+        align-items: flex-start;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .contenido-rol h2 {
+        font-size: 1.12rem;
+        margin-bottom: 2px;
+    }
+
+    .contenido-rol p {
+        font-size: 0.8rem;
+        margin-bottom: 0;
+    }
+
+    .cta-rol {
+        display: none;
+    }
+}
+
+/* Pantallas bajas de escritorio */
+@media (max-height: 680px) and (min-width: 861px) {
+    .contenedor-principal {
+        padding-top: 64px;
+        padding-bottom: 46px;
+    }
+
+    .encabezado {
+        margin-bottom: 18px;
+    }
+
+    .tarjeta-rol {
+        padding: 18px 18px;
+    }
+
+    .icono-rol {
+        width: 52px;
+        height: 52px;
+        font-size: 1.45rem;
+        margin-bottom: 10px;
+    }
+
+    .contenido-rol p {
+        margin-bottom: 12px;
+    }
+}
+
+/* Móviles muy pequeños */
+@media (max-width: 420px) {
+    .encabezado h1 {
+        font-size: 1.65rem;
+    }
+
+    .encabezado p {
+        font-size: 0.84rem;
+    }
+
+    .header-logo img {
+        height: 44px;
+        max-width: 80px;
+    }
+
+    .tarjeta-rol {
+        padding: 12px 13px;
+        gap: 11px;
+    }
+
+    .icono-rol {
+        width: 42px;
+        height: 42px;
+        font-size: 1.2rem;
+    }
+}
